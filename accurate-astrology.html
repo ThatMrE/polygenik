@@ -338,17 +338,17 @@
 <section class="wrap prose">
   <div class="kicker">Method &amp; limitations</div>
   <h2>How this was built, and where it is weak</h2>
-  <p>Every finding lives in a small data object inside this page, each with an absolute-risk framing, an effect size, a sample size, a confidence label, and a link to the source. Nothing is fetched at runtime; the page talks to no server. If you think an effect size is wrong, the fix is a one-line edit and an email &mdash; corrections welcome.</p>
+  <p>Every finding lives in a small data object inside this page, each with an absolute-risk framing, an effect size, a sample size, a confidence label, and a link to the source. Nothing is fetched at runtime. The page talks to no server. If you think an effect size is wrong, the fix is a one-line edit and an email &mdash; corrections welcome.</p>
 
   <h3>The two rules we do not break</h3>
   <ul>
     <li><strong>Absolute risk, always, with the base rate beside it.</strong> "Your lifetime risk goes from roughly 0.7% to roughly 0.8%" is honest. "40% higher risk" is technically true and wildly misleading, because 40% more of a tiny number is still a tiny number. We never print a bare relative risk.</li>
-    <li><strong>Selection effects lead; disease follows a click.</strong> The school-cutoff and draft findings are stronger evidence and they indict institutions, not individuals. Disease associations are smaller, easier to misread, and sit behind a click with their confidence intervals visible.</li>
+    <li><strong>Selection effects lead. Disease follows a click.</strong> The school-cutoff and draft findings are stronger evidence and they indict institutions, not individuals. Disease associations are smaller, easier to misread, and sit behind a click with their confidence intervals visible.</li>
   </ul>
 
   <h3>What is genuinely weak here</h3>
   <ul>
-    <li><strong>Personalisation is approximate.</strong> School-enrolment cutoffs vary by state, province and year; the ones offered here are representative, not authoritative. Sports selection years differ by sport. We tell you where your birthday probably sat; we cannot know where it actually sat.</li>
+    <li><strong>Personalisation is approximate.</strong> School-enrolment cutoffs vary by state, province and year. The ones offered here are representative, not authoritative. Sports selection years differ by sport. We tell you where your birthday probably sat. We cannot know where it actually sat.</li>
     <li><strong>Season-of-birth disease effects are small and partly contested.</strong> Some have been argued to be statistical artefacts of how birth dates cluster. We label those Mixed or Contested rather than hiding them.</li>
     <li><strong>Confounding is everywhere.</strong> Birth timing is not random &mdash; season of conception correlates with parental income, planning, and geography, any of which could drive an association attributed to the calendar.</li>
     <li><strong>Absolute risks are population figures.</strong> They shift the average across a cohort. They are not a forecast for you, and they are not diagnostic.</li>
