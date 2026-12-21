@@ -9,7 +9,7 @@
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://polygenik.com">
+<meta property="og:url" content="https://polygenik.com/">
 <meta property="og:title" content="POLYGENIK — A Biotech Art Collective">
 <meta property="og:description" content="We stage the experiments culture is too polite to run. Peptide raves. Celebrity meat. For research use only.">
 <meta property="og:site_name" content="POLYGENIK">
@@ -26,7 +26,7 @@
     --ink:#0b0b0b;
     --ink-2:#171613;
     --acid:#c9f227;         /* peptide / hazard lime */
-    --acid-deep:#aad400;
+    --acid-deep:#4a6b00;
     --flesh:#ff3d68;        /* celebrity meat */
     --flesh-deep:#c8003c;
     --rev:#c084fc;          /* the people's pharma / revolution violet */
@@ -116,7 +116,7 @@
   .nav-links a{
     font-family:var(--mono);
     font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;
-    color:var(--muted);transition:color .18s;
+    color:#584c3c;transition:color .18s;
   }
   .nav-links a:hover{color:var(--ink);}
   .nav-cta{
@@ -367,7 +367,7 @@
   .foot-links{display:flex;gap:1.6rem;flex-wrap:wrap;}
   .foot-links a{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted-ink);transition:color .18s;}
   .foot-links a:hover{color:var(--acid);}
-  .foot-bottom{margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid var(--line-ink);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:var(--mono);font-size:0.64rem;letter-spacing:0.08em;color:rgba(236,231,218,0.4);text-transform:uppercase;}
+  .foot-bottom{margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid var(--line-ink);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:var(--mono);font-size:0.64rem;letter-spacing:0.08em;color:rgba(236,231,218,0.72);text-transform:uppercase;}
 
   /* ── RESPONSIVE ── */
   @media (max-width:860px){
@@ -389,10 +389,16 @@
     .form button{border-left:0;border-top:1px solid var(--ink);padding:0.9rem;}
   }
   @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
     *{animation-duration:0.001ms!important;animation-iteration-count:1!important;}
     .ticker-track,.warn-tape .tt{animation:none;}
   }
 </style>
+<link rel="canonical" href="https://polygenik.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="POLYGENIK — A Biotech Art Collective">
+<meta name="twitter:description" content="We stage the experiments culture is too polite to run. Peptide raves. Celebrity meat. For research use only.">
 </head>
 <body>
 
