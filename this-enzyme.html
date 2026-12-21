@@ -1,3 +1,6 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>This Enzyme Does Not Exist — A POLYGENIK property</title>
@@ -205,6 +208,14 @@
   .note{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:0.04em}
   .pill{display:inline-block;border:1px solid var(--line);border-radius:100px;padding:2px 10px;font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:var(--muted)}
 </style>
+<link rel="canonical" href="https://polygenik.com/this-enzyme">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="This Enzyme Does Not Exist">
+<meta name="twitter:description" content="Infinite generated enzymes. None of them real. All of them beautiful. Downloadable. In collaboration with Binomica Labs.">
+</head>
+<body>
+
 
 <header class="mast">
   <a href="/" class="brand">POLYGENIK</a>
@@ -220,7 +231,7 @@
 <!-- ===================== THE SPECIMEN ===================== -->
 <div class="stage" id="specimen-sec">
   <div class="viewer">
-    <canvas id="specimen" aria-label="Rotating procedurally generated protein structure"></canvas>
+    <canvas id="specimen" role="img" aria-label="Procedurally generated protein structure"></canvas>
     <div class="stage-grain" aria-hidden="true"></div>
     <div class="stamp">THIS ENZYME DOES NOT EXIST · <b id="stampNo">SPECIMEN No. 000001</b></div>
   </div>
@@ -551,8 +562,12 @@
     }
   }
 
+  var looping = false;
   function loop(){
-    if(!reduce.matches){ theta += 0.0045; draw(); }
+    if(reduce.matches){ looping = false; draw(); return; }
+    looping = true;
+    theta += 0.0045;
+    draw();
     requestAnimationFrame(loop);
   }
 
@@ -745,10 +760,15 @@
   });
 
   // ---------------- boot ----------------
-  reduce.addEventListener && reduce.addEventListener("change", function(){ if(reduce.matches) draw(); });
+  reduce.addEventListener && reduce.addEventListener("change", function(){
+    draw();
+    if(!reduce.matches && !looping) requestAnimationFrame(loop);
+  });
   resize();
   var first=makeAndCatalogue(nextSeed++);
   renderSpecimen(first);
   requestAnimationFrame(loop);
 })();
 </script>
+</body>
+</html>
