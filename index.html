@@ -1113,7 +1113,7 @@ function joinColony(e){
   function frame(now){
     var t=now*0.001,lp=[],rp=[];
     for(var i=0;i<rungs.length;i++){
-      var o=rungs[i], ph=reduce?(i*0.6):(t*0.9+i*0.55), s=Math.sin(ph), c=Math.cos(ph), y=o.y;
+      var o=rungs[i], ph=reduce?(i*0.6):(t*2.2+i*0.55), s=Math.sin(ph), c=Math.cos(ph), y=o.y;
       var lx=HX+s*A, rx=HX-s*A, dL=(c+1)/2, dR=(1-c)/2;
       var glit=(!reduce&&o.mutEnd>now), baseL;
       if(glit){ baseL=BASES[(Math.random()*4)|0]; }
@@ -1129,7 +1129,7 @@ function joinColony(e){
       lp.push(lx.toFixed(1)+','+y); rp.push(rx.toFixed(1)+','+y);
     }
     backL.setAttribute('points',lp.join(' ')); backR.setAttribute('points',rp.join(' '));
-    if(!reduce && now-lastMut>1400){ lastMut=now; var k=(Math.random()*rungs.length)|0; rungs[k].mutTo=BASES[(Math.random()*4)|0]; rungs[k].mutEnd=now+620; }
+    if(!reduce && now-lastMut>420){ lastMut=now; var k=(Math.random()*rungs.length)|0; rungs[k].mutTo=BASES[(Math.random()*4)|0]; rungs[k].mutEnd=now+360; }
     raf=requestAnimationFrame(frame);
   }
 
