@@ -152,8 +152,8 @@
   .helix-readout .rb{color:var(--flesh);margin-left:auto;flex:none;}
 
   /* ── STAGE / PANES ── */
-  .stage{display:none;background:var(--bone);scroll-margin-top:var(--nav-h);}
-  .stage.revealed{display:block;min-height:calc(100vh - var(--nav-h));}
+  .stage{display:none;background:var(--bone);}
+  .stage.revealed{display:block;}
   .pane{display:none;}
   .pane.active{display:block;animation:paneIn .3s ease both;}
   @keyframes paneIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
@@ -905,7 +905,10 @@ function joinColony(e){
     showPane(id);
     stage.classList.add('revealed');
     if(isLock){locked=id;}
-    stage.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+    /* reveal the element BELOW the helix: scroll so the content opens near the
+       lower part of the view, keeping the strand visible above it (same page) */
+    var top=stage.getBoundingClientRect().top+window.pageYOffset-Math.round(window.innerHeight*0.32);
+    window.scrollTo({top:Math.max(0,top),behavior:reduce?'auto':'smooth'});
   }
 
   function build(){
@@ -955,7 +958,7 @@ function joinColony(e){
   function frame(now){
     var t=now*0.001,lp=[],rp=[];
     for(var i=0;i<rungs.length;i++){
-      var o=rungs[i],ph=reduce?(i*0.6):(t*0.4+i*0.5),s=Math.sin(ph),c=Math.cos(ph),y=o.y;
+      var o=rungs[i],ph=t*0.4+i*0.5,s=Math.sin(ph),c=Math.cos(ph),y=o.y;
       var lx=HX+s*A,rx=HX-s*A,dL=(c+1)/2,dR=(1-c)/2;
       var glit=(!reduce&&o.mutEnd>now),baseL;
       var pulse=(o.hover&&!reduce)?(0.5+0.5*Math.sin(now*0.009)):0,pr=1+pulse*0.95;
@@ -977,7 +980,7 @@ function joinColony(e){
   }
 
   build();layout();setReadout('— choose a base pair');
-  if(reduce){frame(0);} else {raf=requestAnimationFrame(frame);}
+  raf=requestAnimationFrame(frame);
   var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(layout,120);});
 
   /* intra-pane links (e.g. "Join the revolution") */
