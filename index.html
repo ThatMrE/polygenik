@@ -122,41 +122,40 @@
   .nav-hint .hx2{color:var(--flesh);}
 
   /* ── GENOME CONSOLE ── */
-  .genome{
-    display:grid;
-    grid-template-columns:minmax(300px,400px) 1fr;
-    align-items:start;
-    border-bottom:1px solid var(--line);
-  }
+  .genome{display:block;border-bottom:1px solid var(--line);}
+  /* helix = full-viewport hero, the main element on the page */
   .helix-col{
-    position:sticky;top:var(--nav-h);
-    height:calc(100vh - var(--nav-h));
+    position:relative;
+    min-height:calc(100svh - var(--nav-h));
     background:#09090a;
-    border-right:1px solid #000;
-    display:flex;flex-direction:column;
-    overflow:hidden;
-    color:var(--bone);
+    display:flex;flex-direction:column;align-items:center;
+    overflow:hidden;color:var(--bone);
+    padding-bottom:0.3rem;
   }
-  .helix-head{padding:clamp(1rem,2.4vw,1.5rem) clamp(1rem,2.4vw,1.4rem) 0.6rem;flex:none;}
-  .helix-kicker{font-family:var(--mono);font-size:0.66rem;letter-spacing:0.24em;color:var(--acid);text-transform:uppercase;display:flex;align-items:center;gap:0.5rem;}
-  .helix-title{font-family:var(--disp);font-weight:900;font-size:clamp(1.3rem,2.4vw,1.75rem);letter-spacing:-0.03em;text-transform:uppercase;line-height:0.92;margin-top:0.45rem;}
+  .helix-head{padding:clamp(1.3rem,4vw,2.4rem) 1.2rem 0.4rem;flex:none;text-align:center;max-width:680px;}
+  .helix-kicker{font-family:var(--mono);font-size:0.68rem;letter-spacing:0.26em;color:var(--acid);text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:0.5rem;}
+  .helix-title{font-family:var(--disp);font-weight:900;font-size:clamp(1.9rem,5.5vw,3.2rem);letter-spacing:-0.03em;text-transform:uppercase;line-height:0.9;margin-top:0.5rem;}
   .helix-title span{color:transparent;-webkit-text-stroke:1.5px var(--acid);}
-  .helix-sub{font-family:var(--mono);font-size:0.62rem;letter-spacing:0.04em;color:rgba(236,231,218,0.5);margin-top:0.5rem;line-height:1.55;}
-  .helix-stage{flex:1;min-height:0;position:relative;padding:0.2rem 0.4rem 0.2rem;}
+  .helix-sub{font-family:var(--mono);font-size:0.68rem;letter-spacing:0.04em;color:rgba(236,231,218,0.52);margin-top:0.6rem;line-height:1.55;max-width:52ch;margin-left:auto;margin-right:auto;}
+  .helix-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:0.3rem 1.2rem;margin-top:0.9rem;font-family:var(--mono);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted-ink);}
+  .helix-legend b{font-weight:700;}
+  .helix-legend .a{color:var(--acid);}.helix-legend .t{color:var(--cyan);}.helix-legend .g{color:var(--flesh);}.helix-legend .c{color:var(--rev);}
+  .helix-stage{flex:1;min-height:0;width:min(620px,94vw);position:relative;padding:0.5rem 0 0.3rem;}
   #dnaSvg{display:block;width:100%;height:100%;overflow:visible;}
   #dnaSvg a{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;}
   .helix-readout{
-    flex:none;font-family:var(--mono);font-size:0.64rem;letter-spacing:0.1em;text-transform:uppercase;
-    padding:0.6rem clamp(1rem,2.4vw,1.4rem);border-top:1px solid var(--line-ink);
+    flex:none;width:min(620px,94vw);font-family:var(--mono);font-size:0.66rem;letter-spacing:0.1em;text-transform:uppercase;
+    padding:0.7rem 0.2rem;border-top:1px solid var(--line-ink);
     color:var(--muted-ink);display:flex;gap:0.7rem;align-items:center;
   }
   .helix-readout .rv{color:var(--acid);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .helix-readout .rb{color:var(--flesh);margin-left:auto;flex:none;}
 
   /* ── STAGE / PANES ── */
-  .stage{min-height:calc(100vh - var(--nav-h));background:var(--bone);}
+  .stage{display:none;background:var(--bone);scroll-margin-top:var(--nav-h);}
+  .stage.revealed{display:block;min-height:calc(100vh - var(--nav-h));}
   .pane{display:none;}
-  .pane.active{display:block;animation:paneIn .28s ease both;}
+  .pane.active{display:block;animation:paneIn .3s ease both;}
   @keyframes paneIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
   .pane > section,.pane > .pane-block{border-bottom:0!important;}
 
@@ -334,9 +333,6 @@
 
   /* ── RESPONSIVE ── */
   @media (max-width:900px){
-    .genome{grid-template-columns:1fr;}
-    .helix-col{position:static;height:auto;min-height:56vh;border-right:0;border-bottom:1px solid #000;}
-    .helix-stage{height:46vh;}
     .nav-hint{display:none;}
     .manifesto-grid{grid-template-columns:1fr;}
     .feat-grid{grid-template-columns:1fr;}
@@ -385,7 +381,13 @@
     <div class="helix-head">
       <p class="helix-kicker">&#x25C9; The Genome</p>
       <h2 class="helix-title">Express a <span>base pair</span></h2>
-      <p class="helix-sub">Every rung is a different activation. The strand mutates on its own — hover to transcribe, click to express it in the panel.</p>
+      <p class="helix-sub">Every rung is a different activation. The strand mutates on its own — hover or tap a base pair to express it.</p>
+      <div class="helix-legend">
+        <span><b class="a">A</b> sections</span>
+        <span><b class="t">T</b> flagship drops</span>
+        <span><b class="g">G</b> properties</span>
+        <span><b class="c">C</b> institutions</span>
+      </div>
     </div>
     <div class="helix-stage" id="helixStage">
       <svg id="dnaSvg" role="list" aria-label="Base pairs"></svg>
@@ -395,8 +397,8 @@
 
   <section class="stage" id="stage">
 
-    <!-- INTRO -->
-    <article class="pane active" data-pane="intro">
+    <!-- INTRO (brand-home target; stage starts hidden) -->
+    <article class="pane" data-pane="intro">
       <div class="intro">
         <div class="spec-row">
           <span><span class="dot">◖</span> SPECIMEN NO. PGK-0000</span>
@@ -406,7 +408,7 @@
         </div>
         <h1>POLY<span class="out">GENIK</span></h1>
         <p class="intro-sub">A biotech art collective. We stage the <b>experiments</b> culture is too polite to run — then invite you to the after-party.</p>
-        <p class="intro-hint"><span class="k">&#x2B21;</span> Hover a base pair to transcribe it &middot; click to express it here</p>
+        <p class="intro-hint"><span class="k">&#x2B21;</span> Hover or tap a base pair to express it here</p>
         <div class="intro-legend">
           <span><b class="a">A</b> sections</span>
           <span><b class="t">T</b> flagship drops</span>
@@ -890,7 +892,7 @@ function joinColony(e){
   var panes={};
   [].forEach.call(stage.querySelectorAll('.pane'),function(el){panes[el.getAttribute('data-pane')]=el;});
 
-  var backL,backR,rungs=[],raf=0,lastMut=0,locked='intro';
+  var backL,backR,rungs=[],raf=0,lastMut=0,locked='',lockedName='';
   var W,H,HX,A,SP,TOP=22,BOT=16,labelX,fs;
   function el(t){return document.createElementNS(NS,t);}
 
@@ -901,10 +903,9 @@ function joinColony(e){
   function setReadout(t){readout.textContent=t;}
   function go(id,isLock){
     showPane(id);
-    if(isLock){
-      locked=id;
-      if(window.innerWidth<=900){ stage.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); }
-    }
+    stage.classList.add('revealed');
+    if(isLock){locked=id;}
+    stage.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
   }
 
   function build(){
@@ -918,30 +919,30 @@ function joinColony(e){
       var bond=el('line'),nl=el('circle'),nr=el('circle'),bl=el('text'),br=el('text'),idx=el('text'),label=el('text'),hit=el('rect');
       bond.setAttribute('stroke-width','2');bond.setAttribute('pointer-events','none');
       nl.setAttribute('pointer-events','none');nr.setAttribute('pointer-events','none');
-      [bl,br].forEach(function(t){t.setAttribute('font-family',"'IBM Plex Mono',monospace");t.setAttribute('font-size','8');t.setAttribute('font-weight','600');t.setAttribute('text-anchor','middle');t.setAttribute('fill','#09090a');t.setAttribute('pointer-events','none');});
+      [bl,br].forEach(function(t){t.setAttribute('font-family',"'IBM Plex Mono',monospace");t.setAttribute('font-size','9.5');t.setAttribute('font-weight','600');t.setAttribute('text-anchor','middle');t.setAttribute('fill','#09090a');t.setAttribute('pointer-events','none');});
       idx.textContent=(i+1<10?'0':'')+(i+1);idx.setAttribute('font-family',"'IBM Plex Mono',monospace");idx.setAttribute('font-size','9');idx.setAttribute('fill','rgba(236,231,218,0.33)');idx.setAttribute('pointer-events','none');
       label.textContent=d.n;label.setAttribute('font-family',"'Archivo',system-ui,sans-serif");label.setAttribute('font-weight','800');label.setAttribute('letter-spacing','-0.01em');label.setAttribute('fill','rgba(236,231,218,0.84)');label.setAttribute('pointer-events','none');
       hit.setAttribute('fill','transparent');hit.setAttribute('pointer-events','all');
       a.appendChild(bond);a.appendChild(nl);a.appendChild(nr);a.appendChild(bl);a.appendChild(br);a.appendChild(idx);a.appendChild(label);a.appendChild(hit);
       svg.appendChild(a);
       var o={bond:bond,nl:nl,nr:nr,bl:bl,br:br,idx:idx,label:label,hit:hit,base:BASES[i%4],y:0,hover:false,mutEnd:0,mutTo:null};
-      a.addEventListener('mouseenter',function(){o.hover=true;setReadout(d.n);showPane(d.p);});
-      a.addEventListener('mouseleave',function(){o.hover=false;showPane(locked);});
-      a.addEventListener('focus',function(){o.hover=true;setReadout(d.n);showPane(d.p);});
-      a.addEventListener('blur',function(){o.hover=false;showPane(locked);});
-      a.addEventListener('click',function(e){e.preventDefault();setReadout(d.n);go(d.p,true);});
-      a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setReadout(d.n);go(d.p,true);}});
+      a.addEventListener('mouseenter',function(){o.hover=true;setReadout(d.n);});
+      a.addEventListener('mouseleave',function(){o.hover=false;setReadout(lockedName||'— choose a base pair');});
+      a.addEventListener('focus',function(){o.hover=true;setReadout(d.n);});
+      a.addEventListener('blur',function(){o.hover=false;});
+      a.addEventListener('click',function(e){e.preventDefault();lockedName=d.n;setReadout(d.n);go(d.p,true);});
+      a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();lockedName=d.n;setReadout(d.n);go(d.p,true);}});
       return o;
     });
   }
 
   function layout(){
     W=host.clientWidth||360;H=host.clientHeight||560;
-    HX=Math.max(54,Math.min(96,W*0.22));
-    A=Math.max(22,Math.min(42,W*0.09));
     SP=(H-TOP-BOT)/(N-1);
-    fs=SP<24?10:(SP<30?11:12);
-    labelX=HX+A+12;
+    fs=SP<22?12:(SP<28?14:(SP<34?16:18));
+    HX=Math.max(50,Math.min(150,W*0.22));
+    A=Math.max(28,Math.min(60,W*0.12));
+    labelX=HX+A+16;
     svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);
     rungs.forEach(function(o,i){
       var y=TOP+i*SP;o.y=y;
@@ -954,15 +955,15 @@ function joinColony(e){
   function frame(now){
     var t=now*0.001,lp=[],rp=[];
     for(var i=0;i<rungs.length;i++){
-      var o=rungs[i],ph=reduce?(i*0.6):(t*2.2+i*0.55),s=Math.sin(ph),c=Math.cos(ph),y=o.y;
+      var o=rungs[i],ph=reduce?(i*0.6):(t*0.4+i*0.5),s=Math.sin(ph),c=Math.cos(ph),y=o.y;
       var lx=HX+s*A,rx=HX-s*A,dL=(c+1)/2,dR=(1-c)/2;
       var glit=(!reduce&&o.mutEnd>now),baseL;
       var pulse=(o.hover&&!reduce)?(0.5+0.5*Math.sin(now*0.009)):0,pr=1+pulse*0.95;
       if(glit){baseL=BASES[(Math.random()*4)|0];}
       else{if(o.mutEnd&&o.mutTo){o.base=o.mutTo;o.mutTo=null;o.mutEnd=0;}baseL=o.base;}
       var baseR=COMP[baseL];
-      o.nl.setAttribute('cx',lx);o.nl.setAttribute('cy',y);o.nl.setAttribute('r',((3+dL*4)*pr).toFixed(2));o.nl.setAttribute('fill',glit?'#fff':COLOR[baseL]);o.nl.setAttribute('opacity',(o.hover?(0.7+pulse*0.3):(0.5+dL*0.5)).toFixed(2));
-      o.nr.setAttribute('cx',rx);o.nr.setAttribute('cy',y);o.nr.setAttribute('r',((3+dR*4)*pr).toFixed(2));o.nr.setAttribute('fill',glit?'#fff':COLOR[baseR]);o.nr.setAttribute('opacity',(o.hover?(0.7+pulse*0.3):(0.5+dR*0.5)).toFixed(2));
+      o.nl.setAttribute('cx',lx);o.nl.setAttribute('cy',y);o.nl.setAttribute('r',((4+dL*6)*pr).toFixed(2));o.nl.setAttribute('fill',glit?'#fff':COLOR[baseL]);o.nl.setAttribute('opacity',(o.hover?(0.7+pulse*0.3):(0.5+dL*0.5)).toFixed(2));
+      o.nr.setAttribute('cx',rx);o.nr.setAttribute('cy',y);o.nr.setAttribute('r',((4+dR*6)*pr).toFixed(2));o.nr.setAttribute('fill',glit?'#fff':COLOR[baseR]);o.nr.setAttribute('opacity',(o.hover?(0.7+pulse*0.3):(0.5+dR*0.5)).toFixed(2));
       o.bl.textContent=baseL;o.bl.setAttribute('x',lx);o.bl.setAttribute('y',y+2.8);o.bl.setAttribute('opacity',(dL*dL).toFixed(2));
       o.br.textContent=baseR;o.br.setAttribute('x',rx);o.br.setAttribute('y',y+2.8);o.br.setAttribute('opacity',(dR*dR).toFixed(2));
       o.bond.setAttribute('x1',lx);o.bond.setAttribute('y1',y);o.bond.setAttribute('x2',rx);o.bond.setAttribute('y2',y);
@@ -975,7 +976,7 @@ function joinColony(e){
     raf=requestAnimationFrame(frame);
   }
 
-  build();layout();showPane('intro');
+  build();layout();setReadout('— choose a base pair');
   if(reduce){frame(0);} else {raf=requestAnimationFrame(frame);}
   var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(layout,120);});
 
@@ -985,7 +986,7 @@ function joinColony(e){
     if(a){e.preventDefault();go(a.getAttribute('data-go'),true);}
   });
   var bh=document.getElementById('brandHome');
-  if(bh)bh.addEventListener('click',function(e){e.preventDefault();setReadout('— choose a base pair');go('intro',true);});
+  if(bh)bh.addEventListener('click',function(e){e.preventDefault();locked='';lockedName='';setReadout('— choose a base pair');stage.classList.remove('revealed');window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});});
 })();
 </script>
 </body>
