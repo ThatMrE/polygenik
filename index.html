@@ -399,6 +399,31 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="POLYGENIK — A Biotech Art Collective">
 <meta name="twitter:description" content="We stage the experiments culture is too polite to run. Peptide raves. Celebrity meat. For research use only.">
+<style>
+  /* ── DNA GENOME MENU ── */
+  .dna-open{font-family:var(--mono);font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;background:transparent;color:var(--ink);border:1px solid var(--line);padding:0.5rem 0.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:0.45rem;transition:background .18s,color .18s,border-color .18s;margin-left:0.5rem;}
+  .dna-open:hover{background:var(--ink);color:var(--acid);border-color:var(--ink);}
+  .dna-open .hex{color:var(--acid-deep);font-size:0.95em;}
+  .dna-open:hover .hex{color:var(--acid);}
+
+  .dna-overlay{position:fixed;inset:0;z-index:1000;display:none;background:rgba(7,7,8,0.97);backdrop-filter:blur(9px);color:var(--bone);overflow-y:auto;overscroll-behavior:contain;}
+  .dna-overlay.open{display:block;}
+  .dna-head{position:sticky;top:0;z-index:3;padding:clamp(1.3rem,4vw,2.4rem) clamp(1.1rem,4vw,3rem) 1rem;background:linear-gradient(to bottom,rgba(7,7,8,0.98) 55%,rgba(7,7,8,0));pointer-events:none;}
+  .dna-kicker{font-family:var(--mono);font-size:0.7rem;letter-spacing:0.26em;color:var(--acid);text-transform:uppercase;display:flex;align-items:center;gap:0.6rem;}
+  .dna-title{font-family:var(--disp);font-weight:900;font-size:clamp(1.8rem,5.5vw,3.4rem);letter-spacing:-0.03em;text-transform:uppercase;line-height:0.9;margin-top:0.5rem;}
+  .dna-title span{color:transparent;-webkit-text-stroke:2px var(--acid);}
+  .dna-sub{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.03em;color:rgba(236,231,218,0.55);margin-top:0.7rem;max-width:56ch;line-height:1.6;}
+  .dna-close{position:fixed;top:clamp(0.9rem,3vw,1.5rem);right:clamp(0.9rem,3vw,2rem);z-index:6;font-family:var(--mono);font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;background:var(--ink);color:var(--bone);border:1px solid var(--line-ink);padding:0.5rem 0.85rem;cursor:pointer;transition:color .18s,border-color .18s;}
+  .dna-close:hover{color:var(--flesh);border-color:var(--flesh);}
+  .dna-stage{position:relative;padding:0 clamp(1.1rem,4vw,3rem) 5rem;}
+  #dnaSvg{display:block;overflow:visible;}
+  #dnaSvg a{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;}
+  #dnaSvg a:focus-visible .rfx{opacity:1;}
+  .dna-readout{position:fixed;bottom:0;left:0;right:0;z-index:5;font-family:var(--mono);font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.7rem clamp(1.1rem,4vw,3rem);background:rgba(7,7,8,0.92);border-top:1px solid var(--line-ink);color:var(--muted-ink);display:flex;gap:0.9rem;align-items:center;}
+  .dna-readout .rv{color:var(--acid);}
+  .dna-readout .rb{color:var(--flesh);margin-left:auto;}
+  @media (prefers-reduced-motion:reduce){ .dna-overlay{scroll-behavior:auto;} }
+</style>
 </head>
 <body>
 
@@ -422,6 +447,7 @@
       <li><a href="#about">Lab</a></li>
       <li><a href="#join" class="nav-cta">Join the Colony</a></li>
     </ul>
+    <button class="dna-open" id="dnaOpen" aria-haspopup="dialog" aria-label="Open the genome menu"><span class="hex">&#x2B21;</span> Genome</button>
     <button class="nav-toggle" id="navtoggle" aria-label="Toggle menu">Menu +</button>
   </div>
 </nav>
@@ -982,6 +1008,139 @@ function joinColony(e){
   }
   var ro=new ResizeObserver(resize);ro.observe(c);
   resize();step();
+})();
+</script>
+
+<!-- ══════════ DNA GENOME MENU ══════════ -->
+<div class="dna-overlay" id="dnaOverlay" role="dialog" aria-modal="true" aria-label="Genome menu" aria-hidden="true">
+  <button class="dna-close" id="dnaClose" aria-label="Close genome menu">esc &times;</button>
+  <div class="dna-head">
+    <p class="dna-kicker">&#x25C9; The Genome</p>
+    <h2 class="dna-title">Express a <span>base pair</span></h2>
+    <p class="dna-sub">Every rung is a different activation. The strand mutates on its own &mdash; hover to transcribe, click a base pair to express it.</p>
+  </div>
+  <div class="dna-stage" id="dnaStage"></div>
+  <div class="dna-readout"><span>SELECTED</span> <span class="rv" id="dnaReadout">&mdash; choose a base pair</span><span class="rb">A&middot;T &nbsp; G&middot;C</span></div>
+</div>
+
+<script>
+(function(){
+  var NSURI='http://www.w3.org/2000/svg';
+  var overlay=document.getElementById('dnaOverlay'),
+      stage=document.getElementById('dnaStage'),
+      openBtn=document.getElementById('dnaOpen'),
+      closeBtn=document.getElementById('dnaClose'),
+      readout=document.getElementById('dnaReadout');
+  if(!overlay||!stage||!openBtn) return;
+
+  var GENOME=[
+    {n:'Manifesto',href:'#manifesto'},
+    {n:'Drops',href:'#drops'},
+    {n:'The Slate',href:'#slate'},
+    {n:'The Collection',href:'studio.html'},
+    {n:'The Lab',href:'#about'},
+    {n:'Join the Colony',href:'#join'},
+    {n:"The People's Pharma",href:'#pharma'},
+    {n:'Chinese Peptide Rave',href:'#peptide'},
+    {n:'Celebrity Meat Tasting',href:'#meat'},
+    {n:'For Research Use Only',href:'research-use-only.html'},
+    {n:'BSL-8',href:'bsl-8.html'},
+    {n:'Insulin, Two Prices',href:'insulin-two-prices.html'},
+    {n:'Honest Placebo',href:'honest-placebo.html'},
+    {n:'Legendairy',href:'legendairy.html'},
+    {n:'The Freezer',href:'the-freezer.html'},
+    {n:'The Polygenik IRB',href:'polygenik-irb.html'},
+    {n:'Extinction Credits',href:'extinction-credits.html'},
+    {n:'Accurate Astrology',href:'accurate-astrology.html'},
+    {n:'Reviewer 2',href:'reviewer-2.html'},
+    {n:'This Enzyme',href:'this-enzyme.html'},
+    {n:'FDA: The Game',href:'fda-forever.html'},
+    {n:'Methods + Madness',href:'methods-madness.html'},
+    {n:'Communion',href:'communion.html'}
+  ];
+  var BASES=['A','T','G','C'], COMP={A:'T',T:'A',G:'C',C:'G'},
+      COLOR={A:'#c9f227',T:'#35d0e0',G:'#ff3d68',C:'#b26bff'},
+      reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var svg,backL,backR,rungs=[],built=false,raf=0,lastMut=0;
+  var stageW,HX,A,SP,TOP=22,BOT=44,H,labelX,fs;
+  function el(t){return document.createElementNS(NSURI,t);}
+
+  function build(){
+    svg=el('svg'); svg.setAttribute('id','dnaSvg');
+    backL=el('polyline'); backR=el('polyline');
+    [backL,backR].forEach(function(b){b.setAttribute('fill','none');b.setAttribute('stroke-width','2');b.setAttribute('stroke-linejoin','round');b.setAttribute('pointer-events','none');});
+    backL.setAttribute('stroke','rgba(201,242,39,0.45)');
+    backR.setAttribute('stroke','rgba(236,231,218,0.28)');
+    svg.appendChild(backL); svg.appendChild(backR);
+    rungs=GENOME.map(function(d,i){
+      var a=el('a'); a.setAttribute('href',d.href); a.setAttribute('tabindex','0'); a.setAttribute('aria-label',d.n);
+      var bond=el('line'),nl=el('circle'),nr=el('circle'),bl=el('text'),br=el('text'),idx=el('text'),label=el('text'),hit=el('rect');
+      bond.setAttribute('stroke-width','2'); bond.setAttribute('pointer-events','none');
+      nl.setAttribute('pointer-events','none'); nr.setAttribute('pointer-events','none');
+      [bl,br].forEach(function(t){t.setAttribute('font-family',"'IBM Plex Mono',monospace");t.setAttribute('font-size','8.5');t.setAttribute('font-weight','600');t.setAttribute('text-anchor','middle');t.setAttribute('fill','#0b0b0b');t.setAttribute('pointer-events','none');});
+      idx.textContent=(i+1<10?'0':'')+(i+1); idx.setAttribute('font-family',"'IBM Plex Mono',monospace"); idx.setAttribute('font-size','11'); idx.setAttribute('fill','rgba(236,231,218,0.33)'); idx.setAttribute('pointer-events','none');
+      label.textContent=d.n; label.setAttribute('font-family',"'Archivo',system-ui,sans-serif"); label.setAttribute('font-weight','800'); label.setAttribute('letter-spacing','-0.01em'); label.setAttribute('fill','rgba(236,231,218,0.84)'); label.setAttribute('pointer-events','none');
+      hit.setAttribute('fill','transparent'); hit.setAttribute('pointer-events','all');
+      a.appendChild(bond);a.appendChild(nl);a.appendChild(nr);a.appendChild(bl);a.appendChild(br);a.appendChild(idx);a.appendChild(label);a.appendChild(hit);
+      svg.appendChild(a);
+      var o={a:a,bond:bond,nl:nl,nr:nr,bl:bl,br:br,idx:idx,label:label,hit:hit,base:BASES[i%4],y:0,hover:false,mutEnd:0,mutTo:null};
+      a.addEventListener('mouseenter',function(){o.hover=true;readout.textContent=d.n;});
+      a.addEventListener('mouseleave',function(){o.hover=false;});
+      a.addEventListener('focus',function(){o.hover=true;readout.textContent=d.n;});
+      a.addEventListener('blur',function(){o.hover=false;});
+      a.addEventListener('click',function(e){e.preventDefault();activate(d.href);});
+      a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();activate(d.href);}});
+      return o;
+    });
+    stage.appendChild(svg); built=true;
+  }
+
+  function layout(){
+    stageW=stage.clientWidth||window.innerWidth;
+    HX=Math.min(104,Math.max(58,stageW*0.15));
+    A=Math.min(60,Math.max(30,stageW*0.095));
+    SP=stageW<560?50:58; fs=stageW<560?14:19; labelX=HX+A+22;
+    H=TOP+(GENOME.length-1)*SP+BOT;
+    svg.setAttribute('width',stageW); svg.setAttribute('height',H); svg.setAttribute('viewBox','0 0 '+stageW+' '+H);
+    rungs.forEach(function(o,i){
+      var y=TOP+i*SP; o.y=y;
+      o.hit.setAttribute('x',0); o.hit.setAttribute('y',Math.max(0,y-SP/2)); o.hit.setAttribute('width',stageW); o.hit.setAttribute('height',SP);
+      o.idx.setAttribute('x',14); o.idx.setAttribute('y',y+4);
+      o.label.setAttribute('x',labelX); o.label.setAttribute('y',y+fs*0.34); o.label.setAttribute('font-size',fs);
+    });
+  }
+
+  function frame(now){
+    var t=now*0.001,lp=[],rp=[];
+    for(var i=0;i<rungs.length;i++){
+      var o=rungs[i], ph=reduce?(i*0.6):(t*0.9+i*0.55), s=Math.sin(ph), c=Math.cos(ph), y=o.y;
+      var lx=HX+s*A, rx=HX-s*A, dL=(c+1)/2, dR=(1-c)/2;
+      var glit=(!reduce&&o.mutEnd>now), baseL;
+      if(glit){ baseL=BASES[(Math.random()*4)|0]; }
+      else { if(o.mutEnd&&o.mutTo){o.base=o.mutTo;o.mutTo=null;o.mutEnd=0;} baseL=o.base; }
+      var baseR=COMP[baseL];
+      o.nl.setAttribute('cx',lx); o.nl.setAttribute('cy',y); o.nl.setAttribute('r',(3.5+dL*4.5).toFixed(2)); o.nl.setAttribute('fill',glit?'#fff':COLOR[baseL]); o.nl.setAttribute('opacity',(0.5+dL*0.5).toFixed(2));
+      o.nr.setAttribute('cx',rx); o.nr.setAttribute('cy',y); o.nr.setAttribute('r',(3.5+dR*4.5).toFixed(2)); o.nr.setAttribute('fill',glit?'#fff':COLOR[baseR]); o.nr.setAttribute('opacity',(0.5+dR*0.5).toFixed(2));
+      o.bl.textContent=baseL; o.bl.setAttribute('x',lx); o.bl.setAttribute('y',y+3); o.bl.setAttribute('opacity',(dL*dL).toFixed(2));
+      o.br.textContent=baseR; o.br.setAttribute('x',rx); o.br.setAttribute('y',y+3); o.br.setAttribute('opacity',(dR*dR).toFixed(2));
+      o.bond.setAttribute('x1',lx); o.bond.setAttribute('y1',y); o.bond.setAttribute('x2',rx); o.bond.setAttribute('y2',y);
+      o.bond.setAttribute('stroke', o.hover?'#c9f227':(glit?'#ff3d68':'rgba(236,231,218,0.5)')); o.bond.setAttribute('opacity',(0.2+Math.abs(s)*0.45).toFixed(2));
+      o.label.setAttribute('fill', o.hover?'#c9f227':'rgba(236,231,218,0.84)'); o.label.setAttribute('font-size', o.hover?(fs+3):fs);
+      lp.push(lx.toFixed(1)+','+y); rp.push(rx.toFixed(1)+','+y);
+    }
+    backL.setAttribute('points',lp.join(' ')); backR.setAttribute('points',rp.join(' '));
+    if(!reduce && now-lastMut>1400){ lastMut=now; var k=(Math.random()*rungs.length)|0; rungs[k].mutTo=BASES[(Math.random()*4)|0]; rungs[k].mutEnd=now+620; }
+    raf=requestAnimationFrame(frame);
+  }
+
+  function activate(href){ close(); if(href.charAt(0)==='#'){ setTimeout(function(){location.hash=href;},70); } else { location.href=href; } }
+  function open(){ if(!built) build(); overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false'); document.documentElement.style.overflow='hidden'; layout(); lastMut=0; if(!raf) raf=requestAnimationFrame(frame); setTimeout(function(){closeBtn.focus();},30); }
+  function close(){ overlay.classList.remove('open'); overlay.setAttribute('aria-hidden','true'); document.documentElement.style.overflow=''; if(raf){cancelAnimationFrame(raf);raf=0;} try{openBtn.focus();}catch(e){} }
+  openBtn.addEventListener('click',open);
+  closeBtn.addEventListener('click',close);
+  overlay.addEventListener('click',function(e){ if(e.target===overlay||e.target===stage) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&overlay.classList.contains('open')) close(); });
+  window.addEventListener('resize',function(){ if(built&&overlay.classList.contains('open')) layout(); });
 })();
 </script>
 </body>
