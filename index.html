@@ -31,12 +31,14 @@
     --flesh-deep:#c8003c;
     --rev:#c084fc;          /* the people's pharma / revolution violet */
     --rev-deep:#7c3aed;
+    --cyan:#35d0e0;
     --muted:#5c574c;
     --muted-ink:rgba(236,231,218,0.55);
     --line:rgba(11,11,11,0.16);
     --line-ink:rgba(236,231,218,0.18);
     --mono:'IBM Plex Mono', ui-monospace, monospace;
     --disp:'Archivo', system-ui, sans-serif;
+    --nav-h:60px;
   }
 
   *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
@@ -84,13 +86,13 @@
   /* ── NAV ── */
   nav{
     position:sticky;top:0;z-index:50;
-    background:rgba(236,231,218,0.82);
+    background:rgba(236,231,218,0.86);
     backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
   }
   .nav-inner{
     display:flex;align-items:center;justify-content:space-between;
-    height:60px;
+    height:var(--nav-h);
   }
   .brand{
     font-family:var(--disp);
@@ -112,136 +114,108 @@
     animation:pulse 2.4s ease-in-out infinite;
   }
   @keyframes pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(0.62);opacity:0.55;}}
-  .nav-links{display:flex;align-items:center;gap:1.9rem;list-style:none;}
-  .nav-links a{
-    font-family:var(--mono);
-    font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;
-    color:#584c3c;transition:color .18s;
+  .nav-hint{
+    font-family:var(--mono);font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--muted);display:flex;align-items:center;gap:0.5rem;
   }
-  .nav-links a:hover{color:var(--ink);}
-  .nav-cta{
-    font-family:var(--mono);
-    font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;
-    background:var(--ink);color:var(--acid);
-    padding:0.55rem 1rem;border:1px solid var(--ink);
-    transition:background .18s,color .18s;
-  }
-  .nav-cta:hover{background:var(--acid);color:var(--ink);}
-  .nav-toggle{display:none;background:none;border:0;cursor:pointer;font-family:var(--mono);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;}
+  .nav-hint .hx{color:var(--acid-deep);}
+  .nav-hint .hx2{color:var(--flesh);}
 
-  /* ── HERO ── */
-  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);}
-  #mol{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0.9;}
-  .hero-inner{position:relative;z-index:2;padding:clamp(3.5rem,9vw,7rem) 0 clamp(3rem,7vw,5.5rem);}
+  /* ── GENOME CONSOLE ── */
+  .genome{
+    display:grid;
+    grid-template-columns:minmax(300px,400px) 1fr;
+    align-items:start;
+    border-bottom:1px solid var(--line);
+  }
+  .helix-col{
+    position:sticky;top:var(--nav-h);
+    height:calc(100vh - var(--nav-h));
+    background:#09090a;
+    border-right:1px solid #000;
+    display:flex;flex-direction:column;
+    overflow:hidden;
+    color:var(--bone);
+  }
+  .helix-head{padding:clamp(1rem,2.4vw,1.5rem) clamp(1rem,2.4vw,1.4rem) 0.6rem;flex:none;}
+  .helix-kicker{font-family:var(--mono);font-size:0.66rem;letter-spacing:0.24em;color:var(--acid);text-transform:uppercase;display:flex;align-items:center;gap:0.5rem;}
+  .helix-title{font-family:var(--disp);font-weight:900;font-size:clamp(1.3rem,2.4vw,1.75rem);letter-spacing:-0.03em;text-transform:uppercase;line-height:0.92;margin-top:0.45rem;}
+  .helix-title span{color:transparent;-webkit-text-stroke:1.5px var(--acid);}
+  .helix-sub{font-family:var(--mono);font-size:0.62rem;letter-spacing:0.04em;color:rgba(236,231,218,0.5);margin-top:0.5rem;line-height:1.55;}
+  .helix-stage{flex:1;min-height:0;position:relative;padding:0.2rem 0.4rem 0.2rem;}
+  #dnaSvg{display:block;width:100%;height:100%;overflow:visible;}
+  #dnaSvg a{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;}
+  .helix-readout{
+    flex:none;font-family:var(--mono);font-size:0.64rem;letter-spacing:0.1em;text-transform:uppercase;
+    padding:0.6rem clamp(1rem,2.4vw,1.4rem);border-top:1px solid var(--line-ink);
+    color:var(--muted-ink);display:flex;gap:0.7rem;align-items:center;
+  }
+  .helix-readout .rv{color:var(--acid);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .helix-readout .rb{color:var(--flesh);margin-left:auto;flex:none;}
+
+  /* ── STAGE / PANES ── */
+  .stage{min-height:calc(100vh - var(--nav-h));background:var(--bone);}
+  .pane{display:none;}
+  .pane.active{display:block;animation:paneIn .28s ease both;}
+  @keyframes paneIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .pane > section,.pane > .pane-block{border-bottom:0!important;}
+
+  /* ── INTRO PANE ── */
+  .intro{padding:clamp(2.6rem,7vw,6rem) clamp(1.3rem,5vw,4rem);}
   .spec-row{
     display:flex;flex-wrap:wrap;gap:0.5rem 1.4rem;
     font-family:var(--mono);font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;
     color:var(--muted);margin-bottom:1.6rem;
   }
   .spec-row .dot{color:var(--acid-deep);}
-  .hero h1{
+  .intro h1{
     font-weight:900;
-    font-size:clamp(3rem,13vw,10.5rem);
-    line-height:0.86;
-    letter-spacing:-0.04em;
-    text-transform:uppercase;
+    font-size:clamp(2.6rem,9vw,6.5rem);
+    line-height:0.86;letter-spacing:-0.04em;text-transform:uppercase;
   }
-  .hero h1 .out{
-    color:transparent;
-    -webkit-text-stroke:2px var(--ink);
-    text-stroke:2px var(--ink);
+  .intro h1 .out{color:transparent;-webkit-text-stroke:2px var(--ink);}
+  .intro-sub{margin-top:1.6rem;max-width:30ch;font-size:clamp(1.05rem,2.3vw,1.45rem);font-weight:500;line-height:1.4;}
+  .intro-sub b{background:var(--acid);padding:0 .18em;font-weight:700;}
+  .intro-hint{
+    margin-top:2.4rem;display:inline-flex;flex-wrap:wrap;gap:0.7rem;align-items:center;
+    font-family:var(--mono);font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);
+    border:1px dashed var(--line);padding:0.6rem 0.95rem;
   }
-  .hero-sub{
-    margin-top:1.8rem;
-    max-width:640px;
-    font-size:clamp(1.05rem,2.3vw,1.5rem);
-    font-weight:500;line-height:1.4;
-  }
-  .hero-sub b{background:var(--acid);padding:0 .18em;font-weight:700;}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:0.9rem;margin-top:2.4rem;}
-  .btn{
-    font-family:var(--mono);font-size:0.76rem;letter-spacing:0.12em;text-transform:uppercase;
-    padding:0.95rem 1.7rem;border:1px solid var(--ink);
-    display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;
-    transition:transform .12s ease,background .18s,color .18s;
-  }
-  .btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink);}
-  .btn-fill{background:var(--ink);color:var(--bone);}
-  .btn-fill:hover{background:var(--acid);color:var(--ink);border-color:var(--ink);box-shadow:4px 4px 0 var(--flesh);}
-  .btn-line{background:transparent;color:var(--ink);}
-  .disclaimer-strip{
-    margin-top:2.6rem;
-    display:inline-flex;align-items:center;gap:0.7rem;
-    font-family:var(--mono);font-size:0.66rem;letter-spacing:0.14em;text-transform:uppercase;
-    color:var(--muted);
-    border:1px dashed var(--line);padding:0.5rem 0.85rem;
-  }
-  .biohazard{width:15px;height:15px;flex:none;}
+  .intro-hint .k{color:var(--acid-deep);}
+  .intro-legend{display:flex;flex-wrap:wrap;gap:0.4rem 1.3rem;margin-top:1.8rem;font-family:var(--mono);font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);}
+  .intro-legend b{font-weight:600;}
+  .intro-legend .a{color:var(--acid-deep);}
+  .intro-legend .t{color:#1b8 a0;color:#157f8c;}
+  .intro-legend .g{color:var(--flesh-deep);}
+  .intro-legend .c{color:var(--rev-deep);}
 
   /* ── MANIFESTO ── */
-  .manifesto{background:var(--ink);color:var(--bone);border-bottom:1px solid #000;}
-  .manifesto .wrap{padding-top:clamp(3.5rem,7vw,6rem);padding-bottom:clamp(3.5rem,7vw,6rem);}
+  .manifesto{background:var(--ink);color:var(--bone);}
+  .manifesto .wrap{padding:clamp(3rem,6vw,5rem) clamp(1.3rem,5vw,4rem);}
   .kicker{
     font-family:var(--mono);font-size:0.7rem;letter-spacing:0.24em;text-transform:uppercase;
     color:var(--acid);margin-bottom:1.6rem;display:flex;align-items:center;gap:0.7rem;
   }
   .kicker::before{content:'';width:26px;height:1px;background:var(--acid);}
   .manifesto blockquote{
-    font-weight:800;
-    font-size:clamp(1.6rem,4.4vw,3.4rem);
-    line-height:1.06;letter-spacing:-0.02em;
-    max-width:16ch;
+    font-weight:800;font-size:clamp(1.6rem,4.4vw,3rem);line-height:1.06;letter-spacing:-0.02em;max-width:16ch;
   }
   .manifesto blockquote em{color:var(--acid);font-style:normal;}
   .manifesto blockquote .pink{color:var(--flesh);}
-  .manifesto-grid{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3rem;
-  }
+  .manifesto-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3rem;}
   .m-card{border:1px solid var(--line-ink);padding:1.5rem;}
   .m-card .n{font-family:var(--mono);color:var(--acid);font-size:0.72rem;letter-spacing:0.14em;margin-bottom:0.7rem;}
   .m-card h4{font-size:1.05rem;font-weight:700;margin-bottom:0.5rem;}
   .m-card p{font-size:0.9rem;color:var(--muted-ink);line-height:1.6;}
 
   /* ── SECTION HEADINGS ── */
-  section{position:relative;z-index:1;}
   .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap;margin-bottom:2.4rem;}
-  .sec-title{font-weight:900;font-size:clamp(2rem,6vw,4rem);line-height:0.92;letter-spacing:-0.03em;text-transform:uppercase;}
+  .sec-title{font-weight:900;font-size:clamp(2rem,6vw,3.6rem);line-height:0.92;letter-spacing:-0.03em;text-transform:uppercase;}
   .sec-eyebrow{font-family:var(--mono);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:0.8rem;}
   .sec-note{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.08em;color:var(--muted);max-width:26ch;text-align:right;}
 
-  /* ── DROPS INDEX ── */
-  .drops{padding:clamp(3.5rem,7vw,6rem) 0;border-bottom:1px solid var(--line);}
-  .drop-row{
-    display:grid;
-    grid-template-columns:88px 1fr auto;
-    gap:1.5rem;align-items:center;
-    padding:1.5rem 0.4rem;
-    border-top:1px solid var(--line);
-    transition:background .2s,padding .2s;
-    position:relative;
-  }
-  .drop-row:last-child{border-bottom:1px solid var(--line);}
-  .drop-row:hover{background:var(--bone-2);}
-  .drop-row.linked{cursor:pointer;}
-  .drop-num{font-family:var(--mono);font-size:1.1rem;font-weight:600;color:var(--ink);}
-  .drop-main h3{font-size:clamp(1.3rem,3.4vw,2.2rem);font-weight:800;letter-spacing:-0.02em;line-height:1;text-transform:uppercase;}
-  .drop-main p{font-family:var(--mono);font-size:0.76rem;color:var(--muted);margin-top:0.5rem;letter-spacing:0.02em;}
-  .drop-meta{display:flex;flex-direction:column;align-items:flex-end;gap:0.5rem;text-align:right;}
-  .badge{
-    font-family:var(--mono);font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;
-    padding:0.28rem 0.6rem;border:1px solid var(--ink);white-space:nowrap;
-  }
-  .badge.sold{background:var(--ink);color:var(--bone);}
-  .badge.live{background:var(--flesh);color:#fff;border-color:var(--flesh);animation:blink 1.6s step-end infinite;}
-  .badge.next{background:var(--acid);color:var(--ink);border-color:var(--ink);}
-  .badge.classified{background:transparent;color:var(--muted);border-style:dashed;}
-  .badge.dev{background:transparent;color:var(--acid-deep);border-color:var(--acid-deep);}
-  @keyframes blink{50%{opacity:0.45;}}
-  .drop-arrow{font-family:var(--mono);font-size:0.75rem;color:var(--muted);letter-spacing:0.1em;}
-  .drop-row.linked:hover .drop-arrow{color:var(--ink);}
-
   /* ── FEATURE (inverted) ── */
-  .feature{color:var(--bone);position:relative;overflow:hidden;border-bottom:1px solid #000;}
+  .feature{color:var(--bone);position:relative;overflow:hidden;}
   .feature.peptide{background:var(--ink);}
   .feature.meat{background:#120608;}
   .feature.pharma{background:#0c0710;}
@@ -253,31 +227,25 @@
   .feature.pharma .feat-list li::before{color:var(--rev);}
   .feature.pharma .btn-fill.inv{background:var(--rev);color:#0c0710;border-color:var(--rev);}
   .feature.pharma .btn-fill.inv:hover{box-shadow:4px 4px 0 var(--bone);}
-  .feature .wrap{padding:clamp(3.5rem,8vw,6.5rem) clamp(1.1rem,4vw,3rem);position:relative;z-index:2;}
-  .feat-tag{
-    font-family:var(--mono);font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;
-    display:inline-flex;align-items:center;gap:0.6rem;margin-bottom:1.4rem;
-  }
+  .feature .wrap{padding:clamp(3rem,6vw,5rem) clamp(1.3rem,5vw,4rem);position:relative;z-index:2;}
+  .feat-tag{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;display:inline-flex;align-items:center;gap:0.6rem;margin-bottom:1.4rem;}
   .feature.peptide .feat-tag{color:var(--acid);}
   .feature.meat .feat-tag{color:var(--flesh);}
-  .feat-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:start;}
-  .feat-grid h2{font-weight:900;font-size:clamp(2.2rem,6vw,4.6rem);line-height:0.9;letter-spacing:-0.03em;text-transform:uppercase;}
+  .feat-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:start;}
+  .feat-grid h2{font-weight:900;font-size:clamp(2.2rem,6vw,4rem);line-height:0.9;letter-spacing:-0.03em;text-transform:uppercase;}
   .feature.peptide h2 em{color:var(--acid);font-style:normal;}
   .feature.meat h2 em{color:var(--flesh);font-style:normal;}
-  .feat-lede{font-size:clamp(1.02rem,1.7vw,1.2rem);line-height:1.55;margin-top:1.4rem;color:rgba(236,231,218,0.82);}
+  .feat-lede{font-size:clamp(1.02rem,1.7vw,1.18rem);line-height:1.55;margin-top:1.4rem;color:rgba(236,231,218,0.82);}
   .feat-lede b{color:var(--bone);}
   .feat-body{font-size:0.96rem;line-height:1.7;color:rgba(236,231,218,0.62);}
   .feat-body p+p{margin-top:1rem;}
-  .pull{
-    border-left:3px solid var(--acid);padding:0.4rem 0 0.4rem 1.2rem;margin:1.6rem 0;
-    font-weight:600;font-size:1.05rem;line-height:1.4;color:var(--bone);
-  }
+  .pull{border-left:3px solid var(--acid);padding:0.4rem 0 0.4rem 1.2rem;margin:1.6rem 0;font-weight:600;font-size:1.05rem;line-height:1.4;color:var(--bone);}
   .feature.meat .pull{border-color:var(--flesh);}
   .pull cite{display:block;margin-top:0.7rem;font-family:var(--mono);font-size:0.68rem;font-style:normal;letter-spacing:0.1em;color:var(--muted-ink);text-transform:uppercase;}
   .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-ink);border:1px solid var(--line-ink);margin-top:1.8rem;}
   .stat{background:#0e0e0e;padding:1.3rem;}
   .feature.meat .stat{background:#160709;}
-  .stat .num{font-weight:900;font-size:clamp(1.8rem,4vw,2.7rem);line-height:1;letter-spacing:-0.02em;}
+  .stat .num{font-weight:900;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1;letter-spacing:-0.02em;}
   .feature.peptide .stat .num{color:var(--acid);}
   .feature.meat .stat .num{color:var(--flesh);}
   .stat .lbl{font-family:var(--mono);font-size:0.64rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted-ink);margin-top:0.5rem;line-height:1.4;}
@@ -286,6 +254,10 @@
   .feat-list li::before{content:'▸';color:var(--acid);}
   .feature.meat .feat-list li::before{color:var(--flesh);}
   .feat-actions{display:flex;flex-wrap:wrap;gap:0.9rem;margin-top:2rem;}
+  .btn{font-family:var(--mono);font-size:0.76rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.95rem 1.7rem;border:1px solid var(--ink);display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;transition:transform .12s ease,background .18s,color .18s;}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink);}
+  .btn-fill{background:var(--ink);color:var(--bone);}
+  .btn-fill:hover{background:var(--acid);color:var(--ink);border-color:var(--ink);box-shadow:4px 4px 0 var(--flesh);}
   .btn.inv{border-color:currentColor;}
   .feature.peptide .btn-fill.inv{background:var(--acid);color:var(--ink);border-color:var(--acid);}
   .feature.peptide .btn-fill.inv:hover{box-shadow:4px 4px 0 var(--bone);}
@@ -293,23 +265,22 @@
   .feature.meat .btn-fill.inv:hover{box-shadow:4px 4px 0 var(--bone);}
   .btn.ghost{color:var(--bone);border-color:rgba(236,231,218,0.4);}
   .btn.ghost:hover{box-shadow:4px 4px 0 rgba(236,231,218,0.3);}
-
-  .countdown{display:flex;gap:0.9rem;margin-top:1.6rem;}
+  .countdown{display:flex;gap:0.9rem;margin-top:1.6rem;flex-wrap:wrap;}
   .cd-cell{border:1px solid var(--line-ink);padding:0.7rem 0.9rem;min-width:70px;text-align:center;background:#160709;}
   .cd-cell .v{font-weight:900;font-size:1.7rem;line-height:1;color:var(--flesh);font-variant-numeric:tabular-nums;}
   .cd-cell .k{font-family:var(--mono);font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted-ink);margin-top:0.4rem;}
 
-  .warn-tape{
-    background:var(--flesh);color:#fff;
-    font-family:var(--mono);font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;
-    white-space:nowrap;overflow:hidden;padding:0.5rem 0;
-    border-top:1px solid #000;border-bottom:1px solid #000;
-  }
-  .warn-tape .tt{display:inline-block;animation:scroll 26s linear infinite;}
-  .warn-tape .tt span{padding:0 1.3rem;}
+  /* ── PROPERTY PANE ── */
+  .prop{padding:clamp(2.6rem,6vw,5rem) clamp(1.3rem,5vw,4rem);}
+  .prop-card{max-width:640px;}
+  .prop-cat{font-family:var(--mono);font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--acid-deep);}
+  .prop h2{font-weight:900;font-size:clamp(2rem,6vw,3.4rem);line-height:0.95;letter-spacing:-0.03em;text-transform:uppercase;margin:0.7rem 0 0.2rem;}
+  .prop .lede{font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.5;color:var(--ink);margin-top:1rem;max-width:40ch;}
+  .prop .status{font-family:var(--mono);font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-top:1.4rem;border-top:1px solid var(--line);padding-top:1rem;display:inline-block;}
+  .prop-actions{margin-top:1.8rem;display:flex;flex-wrap:wrap;gap:0.9rem;}
 
   /* ── LINEAGE ── */
-  .lineage{padding:clamp(3.5rem,7vw,6rem) 0;border-bottom:1px solid var(--line);}
+  .lineage{padding:clamp(3rem,6vw,5rem) clamp(1.3rem,5vw,4rem);}
   .lin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-top:0.5rem;}
   .lin-card{border:1px solid var(--line);padding:1.5rem;transition:transform .12s,box-shadow .18s,background .18s;background:var(--bone-2);}
   .lin-card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink);background:#fff;}
@@ -318,23 +289,11 @@
   .lin-card .who{font-family:var(--mono);font-size:0.72rem;color:var(--muted);margin-bottom:0.7rem;}
   .lin-card p{font-size:0.9rem;color:var(--muted);line-height:1.6;}
 
-  /* ── THE SLATE ── */
-  .slate{padding:clamp(3.5rem,7vw,6rem) 0;border-bottom:1px solid var(--line);}
-  .slate-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:0.5rem;}
-  .slate-card{border:1px solid var(--line);padding:1.4rem;background:var(--bone-2);display:flex;flex-direction:column;gap:0.5rem;transition:transform .12s,box-shadow .18s,background .18s;}
-  .slate-card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink);background:#fff;}
-  .slate-cat{font-family:var(--mono);font-size:0.6rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--acid-deep);}
-  .slate-card h4{font-size:1.05rem;font-weight:800;letter-spacing:-0.01em;line-height:1.1;}
-  .slate-card p{font-size:0.85rem;color:var(--muted);line-height:1.55;flex:1;}
-  .slate-status{font-family:var(--mono);font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line);padding-top:0.6rem;margin-top:0.3rem;}
-  @media (max-width:860px){ .slate-grid{grid-template-columns:1fr 1fr;} }
-  @media (max-width:560px){ .slate-grid{grid-template-columns:1fr;} }
-
   /* ── ABOUT ── */
-  .about{background:var(--ink);color:var(--bone);border-bottom:1px solid #000;}
-  .about .wrap{padding:clamp(3.5rem,7vw,6rem) clamp(1.1rem,4vw,3rem);}
-  .about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:start;}
-  .about h2{font-weight:900;font-size:clamp(1.9rem,5vw,3.4rem);line-height:0.95;letter-spacing:-0.03em;text-transform:uppercase;margin-bottom:1.4rem;}
+  .about{background:var(--ink);color:var(--bone);}
+  .about .wrap{padding:clamp(3rem,6vw,5rem) clamp(1.3rem,5vw,4rem);}
+  .about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(2rem,5vw,3.5rem);align-items:start;}
+  .about h2{font-weight:900;font-size:clamp(1.9rem,5vw,3.2rem);line-height:0.95;letter-spacing:-0.03em;text-transform:uppercase;margin-bottom:1.4rem;}
   .about h2 em{color:var(--acid);font-style:normal;}
   .about p{color:rgba(236,231,218,0.72);line-height:1.75;font-size:1rem;}
   .about p+p{margin-top:1.1rem;}
@@ -345,9 +304,13 @@
   .fact .k{color:var(--muted-ink);letter-spacing:0.08em;text-transform:uppercase;font-size:0.66rem;}
   .fact .v{color:var(--acid);text-align:right;}
 
+  /* ── COLLECTION PANE ── */
+  .collection{padding:clamp(2.6rem,6vw,5rem) clamp(1.3rem,5vw,4rem);}
+  .collection .lede{font-size:clamp(1.1rem,2.2vw,1.45rem);line-height:1.5;max-width:40ch;margin-top:1rem;}
+
   /* ── SIGNUP ── */
-  .signup{padding:clamp(4rem,9vw,7rem) 0;text-align:center;position:relative;overflow:hidden;}
-  .signup h2{font-weight:900;font-size:clamp(2.4rem,9vw,7rem);line-height:0.86;letter-spacing:-0.04em;text-transform:uppercase;}
+  .signup{padding:clamp(3rem,7vw,5.5rem) clamp(1.3rem,5vw,4rem);text-align:center;}
+  .signup h2{font-weight:900;font-size:clamp(2.4rem,8vw,5.5rem);line-height:0.86;letter-spacing:-0.04em;text-transform:uppercase;}
   .signup h2 em{color:transparent;-webkit-text-stroke:2px var(--ink);font-style:normal;}
   .signup p{font-family:var(--mono);font-size:0.82rem;letter-spacing:0.06em;color:var(--muted);margin:1.4rem auto 2.2rem;max-width:44ch;}
   .form{display:flex;gap:0;max-width:520px;margin:0 auto;border:1px solid var(--ink);background:var(--bone-2);}
@@ -360,38 +323,36 @@
 
   /* ── FOOTER ── */
   footer{background:var(--ink);color:var(--muted-ink);border-top:1px solid #000;}
-  footer .wrap{padding:3rem clamp(1.1rem,4vw,3rem) 2.4rem;}
+  footer .wrap{padding:2.6rem clamp(1.1rem,4vw,3rem) 2.2rem;}
   .foot-top{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:flex-start;}
   .foot-brand{font-weight:900;font-size:1.6rem;letter-spacing:-0.02em;color:var(--bone);}
   .foot-tag{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.1em;margin-top:0.5rem;color:var(--muted-ink);max-width:34ch;line-height:1.6;}
   .foot-links{display:flex;gap:1.6rem;flex-wrap:wrap;}
   .foot-links a{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted-ink);transition:color .18s;}
   .foot-links a:hover{color:var(--acid);}
-  .foot-bottom{margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid var(--line-ink);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:var(--mono);font-size:0.64rem;letter-spacing:0.08em;color:rgba(236,231,218,0.72);text-transform:uppercase;}
+  .foot-bottom{margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid var(--line-ink);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:var(--mono);font-size:0.64rem;letter-spacing:0.08em;color:rgba(236,231,218,0.72);text-transform:uppercase;}
 
   /* ── RESPONSIVE ── */
-  @media (max-width:860px){
-    .nav-links{display:none;}
-    .nav-toggle{display:block;}
-    .nav-links.open{display:flex;position:absolute;top:60px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:1.1rem;background:var(--bone);border-bottom:1px solid var(--line);padding:1.4rem clamp(1.1rem,4vw,3rem);}
+  @media (max-width:900px){
+    .genome{grid-template-columns:1fr;}
+    .helix-col{position:static;height:auto;min-height:56vh;border-right:0;border-bottom:1px solid #000;}
+    .helix-stage{height:46vh;}
+    .nav-hint{display:none;}
     .manifesto-grid{grid-template-columns:1fr;}
     .feat-grid{grid-template-columns:1fr;}
     .about-grid{grid-template-columns:1fr;}
     .lin-grid{grid-template-columns:1fr;}
-    .drop-row{grid-template-columns:52px 1fr;gap:0.9rem 1rem;}
-    .drop-meta{grid-column:2;flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap;}
-    .sec-note{text-align:left;}
   }
   @media (max-width:520px){
     .stat-grid{grid-template-columns:1fr;}
-    .countdown{flex-wrap:wrap;}
     .form{flex-direction:column;}
     .form button{border-left:0;border-top:1px solid var(--ink);padding:0.9rem;}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
     *{animation-duration:0.001ms!important;animation-iteration-count:1!important;}
-    .ticker-track,.warn-tape .tt{animation:none;}
+    .ticker-track{animation:none;}
+    .pane.active{animation:none;}
   }
 </style>
 <link rel="canonical" href="https://polygenik.com/">
@@ -399,504 +360,444 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="POLYGENIK — A Biotech Art Collective">
 <meta name="twitter:description" content="We stage the experiments culture is too polite to run. Peptide raves. Celebrity meat. For research use only.">
-<style>
-  /* ── DNA GENOME MENU ── */
-  .dna-open{font-family:var(--mono);font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;background:transparent;color:var(--ink);border:1px solid var(--line);padding:0.5rem 0.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:0.45rem;transition:background .18s,color .18s,border-color .18s;margin-left:0.5rem;}
-  .dna-open:hover{background:var(--ink);color:var(--acid);border-color:var(--ink);}
-  .dna-open .hex{color:var(--acid-deep);font-size:0.95em;}
-  .dna-open:hover .hex{color:var(--acid);}
-
-  .dna-overlay{position:fixed;inset:0;z-index:1000;display:none;background:rgba(7,7,8,0.97);backdrop-filter:blur(9px);color:var(--bone);overflow-y:auto;overscroll-behavior:contain;}
-  .dna-overlay.open{display:block;}
-  .dna-head{position:sticky;top:0;z-index:3;padding:clamp(1.3rem,4vw,2.4rem) clamp(1.1rem,4vw,3rem) 1rem;background:linear-gradient(to bottom,rgba(7,7,8,0.98) 55%,rgba(7,7,8,0));pointer-events:none;}
-  .dna-kicker{font-family:var(--mono);font-size:0.7rem;letter-spacing:0.26em;color:var(--acid);text-transform:uppercase;display:flex;align-items:center;gap:0.6rem;}
-  .dna-title{font-family:var(--disp);font-weight:900;font-size:clamp(1.8rem,5.5vw,3.4rem);letter-spacing:-0.03em;text-transform:uppercase;line-height:0.9;margin-top:0.5rem;}
-  .dna-title span{color:transparent;-webkit-text-stroke:2px var(--acid);}
-  .dna-sub{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.03em;color:rgba(236,231,218,0.55);margin-top:0.7rem;max-width:56ch;line-height:1.6;}
-  .dna-close{position:fixed;top:clamp(0.9rem,3vw,1.5rem);right:clamp(0.9rem,3vw,2rem);z-index:6;font-family:var(--mono);font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;background:var(--ink);color:var(--bone);border:1px solid var(--line-ink);padding:0.5rem 0.85rem;cursor:pointer;transition:color .18s,border-color .18s;}
-  .dna-close:hover{color:var(--flesh);border-color:var(--flesh);}
-  .dna-stage{position:relative;padding:0 clamp(1.1rem,4vw,3rem) 5rem;}
-  #dnaSvg{display:block;overflow:visible;}
-  #dnaSvg a{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;}
-  #dnaSvg a:focus-visible .rfx{opacity:1;}
-  .dna-readout{position:fixed;bottom:0;left:0;right:0;z-index:5;font-family:var(--mono);font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.7rem clamp(1.1rem,4vw,3rem);background:rgba(7,7,8,0.92);border-top:1px solid var(--line-ink);color:var(--muted-ink);display:flex;gap:0.9rem;align-items:center;}
-  .dna-readout .rv{color:var(--acid);}
-  .dna-readout .rb{color:var(--flesh);margin-left:auto;}
-  @media (prefers-reduced-motion:reduce){ .dna-overlay{scroll-behavior:auto;} }
-</style>
 </head>
 <body>
 
 <!-- ── TICKER ── -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span>◉ POLYGENIK</span><span>A BIOTECH ART COLLECTIVE</span><span>SAN FRANCISCO · FRONTIER TOWER</span><span><b>FOR RESEARCH USE ONLY</b></span><span>DROP 001 — THE PEOPLE'S PHARMA — SOLD OUT</span><span>DROP 002 — CHINESE PEPTIDE RAVE — SOLD OUT</span><span>DROP 003 — CELEBRITY MEAT TASTING — <b>LOADING</b></span><span>DROP 004 — THE FREEZER — IN DEVELOPMENT</span><span>THE SLATE — 15 PROPERTIES IN THE INCUBATOR</span><span>NOT FOR HUMAN CONSUMPTION*</span>
-    <span>◉ POLYGENIK</span><span>A BIOTECH ART COLLECTIVE</span><span>SAN FRANCISCO · FRONTIER TOWER</span><span><b>FOR RESEARCH USE ONLY</b></span><span>DROP 001 — THE PEOPLE'S PHARMA — SOLD OUT</span><span>DROP 002 — CHINESE PEPTIDE RAVE — SOLD OUT</span><span>DROP 003 — CELEBRITY MEAT TASTING — <b>LOADING</b></span><span>DROP 004 — THE FREEZER — IN DEVELOPMENT</span><span>THE SLATE — 15 PROPERTIES IN THE INCUBATOR</span><span>NOT FOR HUMAN CONSUMPTION*</span>
+    <span>◉ POLYGENIK</span><span>A BIOTECH ART COLLECTIVE</span><span>SAN FRANCISCO · FRONTIER TOWER</span><span><b>FOR RESEARCH USE ONLY</b></span><span>THE GENOME IS THE MENU — EXPRESS A BASE PAIR</span><span>NOT FOR HUMAN CONSUMPTION*</span>
+    <span>◉ POLYGENIK</span><span>A BIOTECH ART COLLECTIVE</span><span>SAN FRANCISCO · FRONTIER TOWER</span><span><b>FOR RESEARCH USE ONLY</b></span><span>THE GENOME IS THE MENU — EXPRESS A BASE PAIR</span><span>NOT FOR HUMAN CONSUMPTION*</span>
   </div>
 </div>
 
 <!-- ── NAV ── -->
 <nav>
   <div class="wrap nav-inner">
-    <a href="#top" class="brand"><span class="mark"></span>POLYGENIK</a>
-    <ul class="nav-links" id="navlinks">
-      <li><a href="#manifesto">Manifesto</a></li>
-      <li><a href="#drops">Drops</a></li>
-      <li><a href="#slate">The Slate</a></li>
-      <li><a href="studio.html">Collection</a></li>
-      <li><a href="#about">Lab</a></li>
-      <li><a href="#join" class="nav-cta">Join the Colony</a></li>
-    </ul>
-    <button class="dna-open" id="dnaOpen" aria-haspopup="dialog" aria-label="Open the genome menu"><span class="hex">&#x2B21;</span> Genome</button>
-    <button class="nav-toggle" id="navtoggle" aria-label="Toggle menu">Menu +</button>
+    <a href="#" class="brand" id="brandHome"><span class="mark"></span>POLYGENIK</a>
+    <div class="nav-hint" aria-hidden="true"><span class="hx">&#x2B21;</span> The genome is the menu &middot; <span class="hx2">hover &middot; click</span></div>
   </div>
 </nav>
 
-<!-- ── HERO ── -->
-<header class="hero" id="top">
-  <canvas id="mol" aria-hidden="true"></canvas>
-  <div class="wrap hero-inner">
-    <div class="spec-row">
-      <span><span class="dot">●</span> SPECIMEN&nbsp;NO. PGK-0000</span>
-      <span>EST. 2025</span>
-      <span>LOT: MARKET&nbsp;ST / FLR&nbsp;08</span>
-      <span>STATUS: CONTAGIOUS</span>
+<!-- ── GENOME CONSOLE ── -->
+<main class="genome">
+  <aside class="helix-col" aria-label="Genome navigation">
+    <div class="helix-head">
+      <p class="helix-kicker">&#x25C9; The Genome</p>
+      <h2 class="helix-title">Express a <span>base pair</span></h2>
+      <p class="helix-sub">Every rung is a different activation. The strand mutates on its own — hover to transcribe, click to express it in the panel.</p>
     </div>
-    <h1>Poly<span class="out">genik</span></h1>
-    <p class="hero-sub">
-      A biotech art collective. We stage the <b>experiments</b> culture is too polite to run —
-      then invite you to the after&#8209;party.
-    </p>
-    <div class="hero-actions">
-      <a href="#drops" class="btn btn-fill">View the Drops →</a>
-      <a href="#meat" class="btn btn-line">Celebrity Meat Tasting</a>
+    <div class="helix-stage" id="helixStage">
+      <svg id="dnaSvg" role="list" aria-label="Base pairs"></svg>
     </div>
-    <div class="disclaimer-strip">
-      <svg class="biohazard" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><circle cx="50" cy="50" r="9"/><path d="M50 6a30 30 0 0 1 26 15 22 22 0 0 0-18 18 15 15 0 0 0-16 0 22 22 0 0 0-18-18A30 30 0 0 1 50 6z"/><path d="M12 84a30 30 0 0 1-4-30 22 22 0 0 0 24 6 15 15 0 0 0 8 14 22 22 0 0 0-25 10 30 30 0 0 1-3 0z"/><path d="M88 84a30 30 0 0 1-27 10 22 22 0 0 0-1-25 15 15 0 0 0 8-14 22 22 0 0 0 24-6 30 30 0 0 1-4 35z"/></g></svg>
-      For research use only. Reader discretion is a personal choice.
-    </div>
-  </div>
-</header>
+    <div class="helix-readout"><span class="rv" id="dnaReadout">— choose a base pair</span><span class="rb">A&middot;T&nbsp; G&middot;C</span></div>
+  </aside>
 
-<!-- ── MANIFESTO ── -->
-<section class="manifesto" id="manifesto">
-  <div class="wrap">
-    <p class="kicker">The Thesis</p>
-    <blockquote>
-      We don't ship <em>products.</em><br>
-      We ship <span class="pink">discourse</span> —<br>
-      and occasionally, dinner.
-    </blockquote>
-    <p class="mono" style="margin-top:1.6rem;font-size:0.74rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted-ink);">House rules: We always punch up. Nothing is sacred. The joke is never explained.</p>
-    <div class="manifesto-grid">
-      <div class="m-card">
-        <div class="n">01 / PROVOCATION AS MEDIUM</div>
-        <h4>The stunt is the sculpture.</h4>
-        <p>Biotechnology arrives faster than the conversation about it. We build the conversation — as a party, a tasting, a rave — so the ethics get argued in public before the regulators wake up.</p>
-      </div>
-      <div class="m-card">
-        <div class="n">02 / THE LAB IS A KITCHEN</div>
-        <h4>Tasteful experimentation.</h4>
-        <p>Every drop is a real experiment dressed as an event. Mix-your-own peptides. Meat cultured from famous cells. We run it, we plate it, and we let you decide whether to take a bite.</p>
-      </div>
-      <div class="m-card">
-        <div class="n">03 / CONSENT &amp; CONSEQUENCE</div>
-        <h4>You can eat yourself. The cow can't opt in.</h4>
-        <p>Our favorite questions are the uncomfortable ones. Who gets to consent? Who gets cultured? What are we willing to swallow in the name of progress? Bring your appetite and your objections.</p>
-      </div>
-    </div>
-  </div>
-</section>
+  <section class="stage" id="stage">
 
-<!-- ── DROPS INDEX ── -->
-<section class="drops" id="drops">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <p class="sec-eyebrow">The Ledger — Numbered Drops</p>
-        <h2 class="sec-title">Field<br>Experiments</h2>
-      </div>
-      <p class="sec-note">Numbered releases. Some last one night. Some never end.</p>
-    </div>
-
-    <div class="drop-row linked" onclick="location.href='#pharma'">
-      <div class="drop-num">001</div>
-      <div class="drop-main">
-        <h3>The People's Pharma</h3>
-        <p>Pills for invites · drum &amp; bass · The Kink Store · JPM week</p>
-      </div>
-      <div class="drop-meta">
-        <span class="badge sold">Sold Out</span>
-        <span class="drop-arrow">CASE FILE →</span>
-      </div>
-    </div>
-
-    <div class="drop-row linked" onclick="location.href='#peptide'">
-      <div class="drop-num">002</div>
-      <div class="drop-main">
-        <h3>Chinese Peptide Rave</h3>
-        <p>Mix-your-own peptides · techno · Frontier Tower · Dec 13, 2025</p>
-      </div>
-      <div class="drop-meta">
-        <span class="badge sold">Sold Out</span>
-        <span class="drop-arrow">CASE FILE →</span>
-      </div>
-    </div>
-
-    <div class="drop-row linked" onclick="location.href='#meat'">
-      <div class="drop-num">003</div>
-      <div class="drop-main">
-        <h3>Celebrity Meat Tasting</h3>
-        <p>Cultivated meat from famous cells · a dinner party about consent</p>
-      </div>
-      <div class="drop-meta">
-        <span class="badge next">Now Loading</span>
-        <span class="drop-arrow">GET ON THE LIST →</span>
-      </div>
-    </div>
-
-    <div class="drop-row linked" onclick="location.href='the-freezer.html'">
-      <div class="drop-num">004</div>
-      <div class="drop-main">
-        <h3>The Freezer</h3>
-        <p>A public −80&#8202;°C at 995 Market St · buy a numbered slot for ten years · store anything biological</p>
-      </div>
-      <div class="drop-meta">
-        <span class="badge dev">In Development</span>
-        <span class="drop-arrow">CASE FILE →</span>
-      </div>
-    </div>
-
-    <div class="drop-row linked" onclick="location.href='honest-placebo.html'">
-      <div class="drop-num">005</div>
-      <div class="drop-main">
-        <h3>Honest Placebo</h3>
-        <p>A pill that contains nothing, says so on the label, and works about a third of the time anyway</p>
-      </div>
-      <div class="drop-meta">
-        <span class="badge dev">In Development</span>
-        <span class="drop-arrow">CASE FILE →</span>
-      </div>
-    </div>
-
-    <div class="drop-row linked" onclick="location.href='extinction-credits.html'">
-      <div class="drop-num">006</div>
-      <div class="drop-main">
-        <h3>Extinction Credits</h3>
-        <p>A functioning exchange for the right to extinguish a species · priced by intelligence · non-exercisable</p>
-      </div>
-      <div class="drop-meta">
-        <span class="badge classified">Concept</span>
-        <span class="drop-arrow">CASE FILE →</span>
-      </div>
-    </div>
-
-    <div class="drop-row">
-      <div class="drop-num">007</div>
-      <div class="drop-main">
-        <h3>Classified</h3>
-        <p>A named donor, a cultured wafer, and a thousand-year argument about the body. Signed when the collaborator is.</p>
-      </div>
-      <div class="drop-meta">
-        <span class="badge classified">Incubating</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── FEATURE: THE PEOPLE'S PHARMA ── -->
-<section class="feature pharma" id="pharma">
-  <div class="wrap">
-    <p class="feat-tag">◈ DROP 001 — CASE FILE — SOLD OUT</p>
-    <div class="feat-grid">
-      <div>
-        <h2>The People's<br><em>Pharma</em></h2>
-        <p class="feat-lede">
-          We counter&#8209;programmed the largest pharmaceutical conference on earth. The invitations were <b>pills</b> — real capsules, each sealed with a secret passcode, handed out by lil' pharma on the floor of <b>JPM</b>. Crack the code, find the door.
-        </p>
-        <div class="feat-body">
-          <p>The address was a rented kink club — <b>The Kink Store</b> — walls hung with graphic oil paintings. Doors at 9, IDs at the door, consent in everything. Attendees tagged lab coats while drum &amp; bass ran till sunrise. (No, it wasn't a play party. Funny you asked.)</p>
-          <p>Every dollar went to distributing knowledge and the means of producing medicine for all — through community biotechnology, not megacorp patents.</p>
+    <!-- INTRO -->
+    <article class="pane active" data-pane="intro">
+      <div class="intro">
+        <div class="spec-row">
+          <span><span class="dot">◖</span> SPECIMEN NO. PGK-0000</span>
+          <span>EST. 2025</span>
+          <span>LOT: MARKET ST / FLR 08</span>
+          <span>STATUS: CONTAGIOUS</span>
         </div>
-        <blockquote class="pull">
-          "Pharmaceutical executives are just drug dealers dressed up in suits. What would a different world look like — one where grassroots dealers made medicines instead of numbing agents?"
-          <cite>— The People's Pharma manifesto</cite>
-        </blockquote>
-        <div class="feat-actions">
-          <a href="https://luma.com/wdr1" target="_blank" rel="noopener" class="btn btn-fill inv">See the Luma →</a>
-          <a href="#join" class="btn ghost">Join the revolution</a>
+        <h1>POLY<span class="out">GENIK</span></h1>
+        <p class="intro-sub">A biotech art collective. We stage the <b>experiments</b> culture is too polite to run — then invite you to the after-party.</p>
+        <p class="intro-hint"><span class="k">&#x2B21;</span> Hover a base pair to transcribe it &middot; click to express it here</p>
+        <div class="intro-legend">
+          <span><b class="a">A</b> sections</span>
+          <span><b class="t">T</b> flagship drops</span>
+          <span><b class="g">G</b> properties</span>
+          <span><b class="c">C</b> institutions</span>
         </div>
       </div>
-      <div>
-        <div class="stat-grid">
-          <div class="stat"><div class="num">1 / 3</div><div class="lbl">Insurance claims denied — why people are rising up against the suits</div></div>
-          <div class="stat"><div class="num">100%</div><div class="lbl">Proceeds → community biotech: knowledge + the means to make medicine for all</div></div>
-          <div class="stat"><div class="num">JPM</div><div class="lbl">Counter-programmed during the largest pharma conference on earth</div></div>
-          <div class="stat"><div class="num">9PM</div><div class="lbl">Doors at The Kink Store — pill in hand, passcode inside</div></div>
+    </article>
+
+    <!-- MANIFESTO -->
+    <article class="pane" data-pane="manifesto">
+      <section class="manifesto">
+        <div class="wrap">
+          <p class="kicker">The Thesis</p>
+          <blockquote>We don't ship <em>products.</em><br>We ship <span class="pink">discourse</span> —<br>and occasionally, dinner.</blockquote>
+          <p class="mono" style="margin-top:1.6rem;font-size:0.74rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted-ink);">House rules: We always punch up. Nothing is sacred. The joke is never explained.</p>
+          <div class="manifesto-grid">
+            <div class="m-card">
+              <div class="n">01 / PROVOCATION AS MEDIUM</div>
+              <h4>The stunt is the sculpture.</h4>
+              <p>Biotechnology arrives faster than the conversation about it. We build the conversation — as a party, a tasting, a rave — so the ethics get argued in public before the regulators wake up.</p>
+            </div>
+            <div class="m-card">
+              <div class="n">02 / THE LAB IS A KITCHEN</div>
+              <h4>Tasteful experimentation.</h4>
+              <p>Every drop is a real experiment dressed as an event. Mix-your-own peptides. Meat cultured from famous cells. We run it, we plate it, and we let you decide whether to take a bite.</p>
+            </div>
+            <div class="m-card">
+              <div class="n">03 / CONSENT &amp; CONSEQUENCE</div>
+              <h4>You can eat yourself. The cow can't opt in.</h4>
+              <p>Our favorite questions are the uncomfortable ones. Who gets to consent? Who gets cultured? What are we willing to swallow in the name of progress? Bring your appetite and your objections.</p>
+            </div>
+          </div>
         </div>
-        <ul class="feat-list">
-          <li>Invites were pills — the passcode sealed inside</li>
-          <li>Drum &amp; bass till sunrise · multiple DJs · a bar · live art</li>
-          <li>Dress: chrome, leather, lab chic, CV Dazzle, biomods</li>
-          <li>Tag a lab coat — here to share, not stare</li>
-          <li>DNA is decentralized, self-replicating, dancing in the spiral of life</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
+      </section>
+    </article>
 
-<!-- ── FEATURE: PEPTIDE RAVE ── -->
-<section class="feature peptide" id="peptide">
-  <div class="wrap">
-    <p class="feat-tag">◉ DROP 002 — CASE FILE — SOLD OUT</p>
-    <div class="feat-grid">
-      <div>
-        <h2>The Chinese<br><em>Peptide Rave</em></h2>
-        <p class="feat-lede">
-          On <b>December 13, 2025</b>, we turned the 8th&#8209;floor lab at Frontier Tower into a nightclub for gray&#8209;market biology. A field trip through live experiments, then a DJ spinning techno while molecular structures strobed across the wall.
-        </p>
-        <div class="feat-body">
-          <p>A <b>mix&#8209;your&#8209;own peptides</b> workshop. BPC&#8209;157, TB&#8209;500, epitalon, retatrutide — the alphabet soup Silicon Valley is injecting faster than the FDA can spell it. Dress code: <em>crazy futuristic cyberpunk.</em> Tall shiny boots and light&#8209;up headwear encouraged. Trash fits turned away at the door.</p>
-          <p>Then <a href="https://www.nytimes.com/2026/01/03/business/chinese-peptides-silicon-valley.html" target="_blank" rel="noopener" style="color:var(--acid);text-decoration:underline;">The New York Times showed up</a>, and our little rave became the face of a movement.</p>
+    <!-- FEATURE: THE PEOPLE'S PHARMA -->
+    <article class="pane" data-pane="pharma">
+      <section class="feature pharma">
+        <div class="wrap">
+          <p class="feat-tag">◈ DROP 001 — CASE FILE — SOLD OUT</p>
+          <div class="feat-grid">
+            <div>
+              <h2>The People's<br><em>Pharma</em></h2>
+              <p class="feat-lede">We counter&#8209;programmed the largest pharmaceutical conference on earth. The invitations were <b>pills</b> — real capsules, each sealed with a secret passcode, handed out by lil' pharma on the floor of <b>JPM</b>. Crack the code, find the door.</p>
+              <div class="feat-body">
+                <p>The address was a rented kink club — <b>The Kink Store</b> — walls hung with graphic oil paintings. Doors at 9, IDs at the door, consent in everything. Attendees tagged lab coats while drum &amp; bass ran till sunrise. (No, it wasn't a play party. Funny you asked.)</p>
+                <p>Every dollar went to distributing knowledge and the means of producing medicine for all — through community biotechnology, not megacorp patents.</p>
+              </div>
+              <blockquote class="pull">"Pharmaceutical executives are just drug dealers dressed up in suits. What would a different world look like — one where grassroots dealers made medicines instead of numbing agents?"<cite>— The People's Pharma manifesto</cite></blockquote>
+              <div class="feat-actions">
+                <a href="https://luma.com/wdr1" target="_blank" rel="noopener" class="btn btn-fill inv">See the Luma →</a>
+                <a href="#" class="btn ghost pane-link" data-go="join">Join the revolution</a>
+              </div>
+            </div>
+            <div>
+              <div class="stat-grid">
+                <div class="stat"><div class="num">1 / 3</div><div class="lbl">Insurance claims denied — why people are rising up against the suits</div></div>
+                <div class="stat"><div class="num">100%</div><div class="lbl">Proceeds → community biotech: knowledge + the means to make medicine for all</div></div>
+                <div class="stat"><div class="num">JPM</div><div class="lbl">Counter-programmed during the largest pharma conference on earth</div></div>
+                <div class="stat"><div class="num">9PM</div><div class="lbl">Doors at The Kink Store — pill in hand, passcode inside</div></div>
+              </div>
+              <ul class="feat-list">
+                <li>Invites were pills — the passcode sealed inside</li>
+                <li>Drum &amp; bass till sunrise · multiple DJs · a bar · live art</li>
+                <li>Dress: chrome, leather, lab chic, CV Dazzle, biomods</li>
+                <li>Tag a lab coat — here to share, not stare</li>
+                <li>DNA is decentralized, self-replicating, dancing in the spiral of life</li>
+              </ul>
+            </div>
+          </div>
         </div>
-        <blockquote class="pull">
-          "A mix&#8209;your&#8209;own peptides workshop, a D.J. playing techno with chemistry structures projected in the background and a dress code calling for crazy futuristic cyberpunk attire."
-          <cite>— The New York Times, Jan 3 2026</cite>
-        </blockquote>
-        <div class="feat-actions">
-          <a href="https://www.nytimes.com/2026/01/03/business/chinese-peptides-silicon-valley.html" target="_blank" rel="noopener" class="btn btn-fill inv">Read the NYT piece →</a>
-          <a href="#join" class="btn ghost inv">Never miss the next one</a>
+      </section>
+    </article>
+
+    <!-- FEATURE: PEPTIDE RAVE -->
+    <article class="pane" data-pane="peptide">
+      <section class="feature peptide">
+        <div class="wrap">
+          <p class="feat-tag">◉ DROP 002 — CASE FILE — SOLD OUT</p>
+          <div class="feat-grid">
+            <div>
+              <h2>The Chinese<br><em>Peptide Rave</em></h2>
+              <p class="feat-lede">On <b>December 13, 2025</b>, we turned the 8th&#8209;floor lab at Frontier Tower into a nightclub for gray&#8209;market biology. A field trip through live experiments, then a DJ spinning techno while molecular structures strobed across the wall.</p>
+              <div class="feat-body">
+                <p>A <b>mix&#8209;your&#8209;own peptides</b> workshop. BPC&#8209;157, TB&#8209;500, epitalon, retatrutide — the alphabet soup Silicon Valley is injecting faster than the FDA can spell it. Dress code: <em>crazy futuristic cyberpunk.</em> Tall shiny boots and light&#8209;up headwear encouraged. Trash fits turned away at the door.</p>
+                <p>Then <a href="https://www.nytimes.com/2026/01/03/business/chinese-peptides-silicon-valley.html" target="_blank" rel="noopener" style="color:var(--acid);text-decoration:underline;">The New York Times showed up</a>, and our little rave became the face of a movement.</p>
+              </div>
+              <blockquote class="pull">"A mix&#8209;your&#8209;own peptides workshop, a D.J. playing techno with chemistry structures projected in the background and a dress code calling for crazy futuristic cyberpunk attire."<cite>— The New York Times, Jan 3 2026</cite></blockquote>
+              <div class="feat-actions">
+                <a href="https://www.nytimes.com/2026/01/03/business/chinese-peptides-silicon-valley.html" target="_blank" rel="noopener" class="btn btn-fill inv">Read the NYT piece →</a>
+                <a href="#" class="btn ghost inv pane-link" data-go="join">Never miss the next one</a>
+              </div>
+            </div>
+            <div>
+              <div class="stat-grid">
+                <div class="stat"><div class="num">$328M</div><div class="lbl">Chinese peptide imports, first 3 quarters of 2025 — roughly double a year prior</div></div>
+                <div class="stat"><div class="num">300×</div><div class="lbl">Growth in "chinese peptides" searches, Jan 2025 → Jan 2026</div></div>
+                <div class="stat"><div class="num">01</div><div class="lbl">Nights it took to become a NYT headline</div></div>
+                <div class="stat"><div class="num">FLR 08</div><div class="lbl">Frontier Tower, 995 Market St — the lab that became a dancefloor</div></div>
+              </div>
+              <ul class="feat-list">
+                <li>Live lab field trip + interactive experiments</li>
+                <li>Peptide chemistry projected in real time</li>
+                <li>Techno until the incubators hummed</li>
+                <li>Zero prescriptions written — this is art, not medicine</li>
+              </ul>
+            </div>
+          </div>
         </div>
-      </div>
-      <div>
-        <div class="stat-grid">
-          <div class="stat"><div class="num">$328M</div><div class="lbl">Chinese peptide imports, first 3 quarters of 2025 — roughly double a year prior</div></div>
-          <div class="stat"><div class="num">300×</div><div class="lbl">Growth in "chinese peptides" searches, Jan 2025 → Jan 2026</div></div>
-          <div class="stat"><div class="num">01</div><div class="lbl">Nights it took to become a NYT headline</div></div>
-          <div class="stat"><div class="num">FLR 08</div><div class="lbl">Frontier Tower, 995 Market St — the lab that became a dancefloor</div></div>
+      </section>
+    </article>
+
+    <!-- FEATURE: CELEBRITY MEAT -->
+    <article class="pane" data-pane="meat">
+      <section class="feature meat">
+        <div class="wrap">
+          <p class="feat-tag">◆ DROP 003 — NOW LOADING</p>
+          <div class="feat-grid">
+            <div>
+              <h2>The Celebrity<br><em>Meat Tasting</em></h2>
+              <p class="feat-lede">A dinner party where the menu is people — <b>consensually.</b> Cultivated meat grown from celebrity cells, plated, seasoned, and served to a room willing to ask the question out loud: <b>would you take a bite?</b></p>
+              <div class="feat-body">
+                <p>Cell&#8209;cultured meat means we no longer need to kill an animal to eat one. It also means we could, in theory, culture <em>anyone</em>. The technology is real. The consent is the art. The tasting is where the debate gets a fork.</p>
+                <p>It's not cannibalism if the cells were donated — <em>technically.</em> That "technically" is the entire exhibit.</p>
+              </div>
+              <blockquote class="pull">"What sacrifices do we need to make to keep eating meat at the pace we do — and who will be able to afford animal meat, versus who may have no option but to culture it from themselves?"<cite>— The question behind Ouroboros Steak &amp; celebrity&#8209;meat art</cite></blockquote>
+              <p class="mono" style="font-size:0.72rem;letter-spacing:0.06em;color:var(--muted-ink);text-transform:uppercase;">Next tasting — date to be cultured</p>
+              <div class="countdown" id="countdown" aria-label="Countdown to next drop">
+                <div class="cd-cell"><div class="v" id="cd-d">00</div><div class="k">Days</div></div>
+                <div class="cd-cell"><div class="v" id="cd-h">00</div><div class="k">Hours</div></div>
+                <div class="cd-cell"><div class="v" id="cd-m">00</div><div class="k">Mins</div></div>
+                <div class="cd-cell"><div class="v" id="cd-s">00</div><div class="k">Secs</div></div>
+              </div>
+              <div class="feat-actions">
+                <a href="https://celebrity-meat.netlify.app" target="_blank" rel="noopener" class="btn btn-fill inv">Enter the tasting room →</a>
+                <a href="#" class="btn ghost inv pane-link" data-go="join">Reserve a seat</a>
+              </div>
+            </div>
+            <div>
+              <ul class="feat-list">
+                <li>Cultivated meat — cells, not slaughter</li>
+                <li>Sourced from famous (consenting) cells</li>
+                <li>A menu that argues bioethics back at you</li>
+                <li>Plated to people who read the papers first</li>
+                <li>Toasts strictly limited — strong stomachs preferred</li>
+              </ul>
+              <div class="stat-grid">
+                <div class="stat"><div class="num">100%</div><div class="lbl">Consent-first — cells are donated, never taken</div></div>
+                <div class="stat"><div class="num">01</div><div class="lbl">Ethical question served before the main course</div></div>
+              </div>
+            </div>
+          </div>
         </div>
-        <ul class="feat-list">
-          <li>Live lab field trip + interactive experiments</li>
-          <li>Peptide chemistry projected in real time</li>
-          <li>Techno until the incubators hummed</li>
-          <li>Zero prescriptions written — this is art, not medicine</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
+      </section>
+    </article>
 
-<!-- ── FEATURE: CELEBRITY MEAT ── -->
-<section class="feature meat" id="meat">
-  <div class="wrap">
-    <p class="feat-tag">◆ DROP 003 — NOW LOADING</p>
-    <div class="feat-grid">
-      <div>
-        <h2>The Celebrity<br><em>Meat Tasting</em></h2>
-        <p class="feat-lede">
-          A dinner party where the menu is people — <b>consensually.</b> Cultivated meat grown from celebrity cells, plated, seasoned, and served to a room willing to ask the question out loud: <b>would you take a bite?</b>
-        </p>
-        <div class="feat-body">
-          <p>Cell&#8209;cultured meat means we no longer need to kill an animal to eat one. It also means we could, in theory, culture <em>anyone</em>. The technology is real. The consent is the art. The tasting is where the debate gets a fork.</p>
-          <p>It's not cannibalism if the cells were donated — <em>technically.</em> That "technically" is the entire exhibit.</p>
+    <!-- PROPERTIES -->
+    <article class="pane" data-pane="freezer">
+      <div class="prop"><div class="prop-card">
+        <p class="prop-cat">Drop 004 · In Development</p>
+        <h2>The Freezer</h2>
+        <p class="lede">A public −80&#8202;°C at 995 Market St. Buy a numbered slot for ten years and store anything biological — a sample, a secret, a bet on the future.</p>
+        <span class="status">In development</span>
+        <div class="prop-actions"><a href="the-freezer.html" class="btn btn-fill">Open the case file →</a></div>
+      </div></div>
+    </article>
+    <article class="pane" data-pane="placebo">
+      <div class="prop"><div class="prop-card">
+        <p class="prop-cat">Drop 005 · In Development</p>
+        <h2>Honest Placebo</h2>
+        <p class="lede">A pill that contains nothing, says so on the label, and works about a third of the time anyway. The most honest drug on the market.</p>
+        <span class="status">In development</span>
+        <div class="prop-actions"><a href="honest-placebo.html" class="btn btn-fill">Open the case file →</a></div>
+      </div></div>
+    </article>
+    <article class="pane" data-pane="extinction">
+      <div class="prop"><div class="prop-card">
+        <p class="prop-cat">Drop 006 · Concept</p>
+        <h2>Extinction Credits</h2>
+        <p class="lede">A functioning exchange for the right to extinguish a species — priced by intelligence, non-exercisable. The market as moral stress test.</p>
+        <span class="status">Concept</span>
+        <div class="prop-actions"><a href="extinction-credits.html" class="btn btn-fill">Open the case file →</a></div>
+      </div></div>
+    </article>
+    <article class="pane" data-pane="classified">
+      <div class="prop"><div class="prop-card">
+        <p class="prop-cat">Drop 007 · Incubating</p>
+        <h2>Classified</h2>
+        <p class="lede">A named donor, a cultured wafer, and a thousand-year argument about the body. Signed when the collaborator is.</p>
+        <span class="status">Incubating — details sealed</span>
+      </div></div>
+    </article>
+    <article class="pane" data-pane="ruo">
+      <div class="prop"><div class="prop-card">
+        <p class="prop-cat">Shop · Editions</p>
+        <h2>For Research Use Only</h2>
+        <p class="lede">The sticker that removes a thing from the world of consequences. Submit any object for free certification — the public register is the artwork.</p>
+        <span class="status">Shipping first</span>
+        <div class="prop-actions"><a href="research-use-only.html" class="btn btn-fill">Open the site →</a></div>
+      </div></div>
+    </article>
+    <article class="pane" data-pane="bsl8">
+      <div class="prop"><div class="prop-card">
+        <p class="prop-cat">Shop · Merch</p>
+        <h2>BSL-8</h2>
+        <p class="lede">Containment, signage and PPE for a biosafety level that does not exist. Compliant with no standard currently in force. PO accepted.</p>
+        <span class="status">Shipping soon</span>
+        <div class="prop-actions"><a href="bsl-8.html" class="btn btn-fill">Open the site →</a></div>
+      </div></div>
+    </article>
+    <article class="pane" data-pane="insulin">
+      <div class="prop"><div class="prop-card">
+        <p class="prop-cat">Edition · Sculpture</p>
+        <h2>Insulin, Two Prices</h2>
+        <p class="lede">Two identical vials on one plinth, priced at what the same molecule costs in two countries. The argument is arithmetic. Edition of 50.</p>
+        <span class="status">In fabrication</span>
+        <div class="prop-actions"><a href="insulin-two-prices.html" class="btn btn-fill">Open the site →</a></div>
+      </div></div>
+    </article>
+    <article class="pane" data-pane="reviewer2">
+      <div class="prop"><div class="prop-card">
+        <p class="prop-cat">Free Tool</p>
+        <h2>Reviewer 2</h2>
+        <p class="lede">Submit your paper. Get rejected. Instantly. Pick your antagonist — the Territorialist, the Methodologist, the Philosopher. There is no accept path.</p>
+        <span class="status">Play now</span>
+        <div class="prop-actions"><a href="reviewer-2.html" class="btn btn-fill">Open the site →</a></div>
+      </div></div>
+    </article>
+    <article class="pane" data-pane="enzyme">
+      <div class="prop"><div class="prop-card">
+        <p class="prop-cat">Free Tool · with Binomica</p>
+        <h2>This Enzyme Does Not Exist</h2>
+        <p class="lede">Infinite generated enzymes — none real, all beautiful, each downloadable as a PDB. In collaboration with Binomica Labs.</p>
+        <span class="status">Explore</span>
+        <div class="prop-actions"><a href="this-enzyme.html" class="btn btn-fill">Open the site →</a></div>
+      </div></div>
+    </article>
+    <article class="pane" data-pane="astrology">
+      <div class="prop"><div class="prop-card">
+        <p class="prop-cat">Free Tool</p>
+        <h2>Scientifically Accurate Astrology</h2>
+        <p class="lede">Your birthday really does predict your life — through school cutoffs, gestational vitamin D and seasonal exposure, not Saturn. Every claim cited; nothing stored.</p>
+        <span class="status">Cast the chart</span>
+        <div class="prop-actions"><a href="accurate-astrology.html" class="btn btn-fill">Open the site →</a></div>
+      </div></div>
+    </article>
+    <article class="pane" data-pane="fda">
+      <div class="prop"><div class="prop-card">
+        <p class="prop-cat">Free Game · with Aileron</p>
+        <h2>FDA: Forever Doesn't Allow</h2>
+        <p class="lede">A clickthrough game about the gap between a therapy existing and a patient reaching it. Every mechanic is a real, cited catch&#8209;22, aimed squarely at the institution.</p>
+        <span class="status">Play now</span>
+        <div class="prop-actions"><a href="fda-forever.html" class="btn btn-fill">Open the game →</a></div>
+      </div></div>
+    </article>
+    <article class="pane" data-pane="legendairy">
+      <div class="prop"><div class="prop-card">
+        <p class="prop-cat">Property</p>
+        <h2>Legendairy</h2>
+        <p class="lede">Milk, minus the herd — a standing Polygenik property. The full site carries the drop.</p>
+        <span class="status">Open the full site</span>
+        <div class="prop-actions"><a href="legendairy.html" class="btn btn-fill">Open the site →</a></div>
+      </div></div>
+    </article>
+    <article class="pane" data-pane="communion">
+      <div class="prop"><div class="prop-card">
+        <p class="prop-cat">Property</p>
+        <h2>Communion</h2>
+        <p class="lede">A standing Polygenik property. The full site carries the drop.</p>
+        <span class="status">Open the full site</span>
+        <div class="prop-actions"><a href="communion.html" class="btn btn-fill">Open the site →</a></div>
+      </div></div>
+    </article>
+
+    <!-- INSTITUTIONS -->
+    <article class="pane" data-pane="irb">
+      <div class="prop"><div class="prop-card">
+        <p class="prop-cat">Institution</p>
+        <h2>The Polygenik IRB</h2>
+        <p class="lede">A review board for work no one is required to submit. Submit anyway. Every verdict published in full — including the ones against us. Carries no legal weight whatsoever.</p>
+        <span class="status">Read the register</span>
+        <div class="prop-actions"><a href="polygenik-irb.html" class="btn btn-fill">Open the register →</a></div>
+      </div></div>
+    </article>
+    <article class="pane" data-pane="methods">
+      <div class="prop"><div class="prop-card">
+        <p class="prop-cat">Journal · Publishing</p>
+        <h2>Methods + Madness</h2>
+        <p class="lede">A journal of failed experiments and negative results, peer-reviewed where it matters and printed like a fashion magazine. Two issues a year, numbered, capped.</p>
+        <span class="status">Vol. 1 loading</span>
+        <div class="prop-actions"><a href="methods-madness.html" class="btn btn-fill">Open the journal →</a></div>
+      </div></div>
+    </article>
+
+    <!-- LINEAGE -->
+    <article class="pane" data-pane="lineage">
+      <section class="lineage">
+        <div class="sec-head">
+          <div>
+            <p class="sec-eyebrow">Standing on the Shoulders of Provocateurs</p>
+            <h2 class="sec-title">The Lineage</h2>
+          </div>
+          <p class="sec-note">We didn't invent trouble. We're just running it through a bioreactor.</p>
         </div>
-        <blockquote class="pull">
-          "What sacrifices do we need to make to keep eating meat at the pace we do — and who will be able to afford animal meat, versus who may have no option but to culture it from themselves?"
-          <cite>— The question behind Ouroboros Steak &amp; celebrity&#8209;meat art</cite>
-        </blockquote>
-        <p class="mono" style="font-size:0.72rem;letter-spacing:0.06em;color:var(--muted-ink);text-transform:uppercase;">Next tasting — date to be cultured</p>
-        <div class="countdown" id="countdown" aria-label="Countdown to next drop">
-          <div class="cd-cell"><div class="v" id="cd-d">00</div><div class="k">Days</div></div>
-          <div class="cd-cell"><div class="v" id="cd-h">00</div><div class="k">Hours</div></div>
-          <div class="cd-cell"><div class="v" id="cd-m">00</div><div class="k">Min</div></div>
-          <div class="cd-cell"><div class="v" id="cd-s">00</div><div class="k">Sec</div></div>
+        <div class="lin-grid">
+          <div class="lin-card">
+            <div class="yr">2019 — · BROOKLYN</div>
+            <h4>MSCHF</h4>
+            <div class="who">Numbered "drops" · Satan Shoes · Big Red Boots</div>
+            <p>The blueprint: release provocations as scarce, numbered products and let the internet do the arguing. Critique capitalism by out&#8209;performing it. We swapped sneakers for cell cultures.</p>
+          </div>
+          <div class="lin-card">
+            <div class="yr">2014 — · CONCEPT</div>
+            <h4>BiteLabs</h4>
+            <div class="who">Salami from A&#8209;list tissue</div>
+            <p>A slick startup pitch to grow celebrity salami — half hoax, half market test. It proved a website and a provocation could force a global conversation about celebrity, consent, and appetite.</p>
+          </div>
+          <div class="lin-card">
+            <div class="yr">2020 — · DESIGN MUSEUM</div>
+            <h4>Ouroboros Steak</h4>
+            <div class="who">Telhan · Pelling · Knight</div>
+            <p>A grow&#8209;your&#8209;own kit for steaks made from your own cells — "technically" not cannibalism. Nominated for Design of the Year. The direct ancestor of our tasting menu.</p>
+          </div>
+          <div class="lin-card">
+            <div class="yr">2003 — · SYMBIOTICA</div>
+            <h4>Disembodied Cuisine</h4>
+            <div class="who">Oron Catts &amp; Ionat Zurr</div>
+            <p>Frog steaks grown in a gallery bioreactor, then cooked and eaten — the first humans to eat in&#8209;vitro meat, a decade before the lab&#8209;grown burger. They coined the "semi&#8209;living" and put biology on the gallery wall.</p>
+          </div>
         </div>
-        <div class="feat-actions">
-          <a href="https://celebrity-meat.netlify.app/" target="_blank" rel="noopener" class="btn btn-fill inv">Enter the Tasting Room →</a>
-          <a href="#join" class="btn ghost inv">Reserve a seat</a>
+      </section>
+    </article>
+
+    <!-- THE LAB / ABOUT -->
+    <article class="pane" data-pane="about">
+      <section class="about">
+        <div class="wrap">
+          <div class="about-grid">
+            <div>
+              <h2>We operate out of a <em>vertical village.</em></h2>
+              <p>Polygenik is based at <b>Frontier Tower</b> — sixteen floors of deep&#8209;tech founders, biohackers and artists at 995 Market Street, San Francisco. Our lab lives on the 8th floor. Some nights it's a lab. Some nights it's a dancefloor. The difference is mostly the lighting.</p>
+              <p>We believe the most important biotech debates shouldn't happen in a subcommittee — they should happen at a party, with the actual technology in the room. So we <b>run the real experiment</b>, throw the doors open, and turn the ethics into an evening you can't stop talking about.</p>
+              <p>Founded in the tradition of the biopunk and DIY&#8209;bio movements: <b>curiosity first, permission later, spectacle always.</b></p>
+            </div>
+            <div>
+              <div class="facts">
+                <div class="fact"><span class="k">Collective</span><span class="v">POLYGENIK</span></div>
+                <div class="fact"><span class="k">Discipline</span><span class="v">Biotech / Art / Events</span></div>
+                <div class="fact"><span class="k">HQ</span><span class="v">Frontier Tower · SF</span></div>
+                <div class="fact"><span class="k">Location</span><span class="v">995 Market St · Flr 08</span></div>
+                <div class="fact"><span class="k">Drops shipped</span><span class="v">002 &amp; counting</span></div>
+                <div class="fact"><span class="k">Medium</span><span class="v">Provocation</span></div>
+                <div class="fact"><span class="k">Warranty</span><span class="v">For research use only</span></div>
+              </div>
+            </div>
+          </div>
         </div>
+      </section>
+    </article>
+
+    <!-- COLLECTION -->
+    <article class="pane" data-pane="collection">
+      <div class="collection">
+        <p class="sec-eyebrow">The Umbrella</p>
+        <h2 class="sec-title">The Collection</h2>
+        <p class="lede">Polygenik is the collection of all of Elliot Roth's artistic work. The biotech art collective is the first body of work in it — built to hold whatever comes next, in any medium.</p>
+        <div class="prop-actions" style="margin-top:2rem;"><a href="studio.html" class="btn btn-fill">Enter the collection →</a></div>
       </div>
-      <div>
-        <ul class="feat-list">
-          <li>Cultivated meat — cells, not slaughter</li>
-          <li>Sourced from famous (consenting) tissue</li>
-          <li>A menu that argues bioethics back at you</li>
-          <li>Plated by people who read the papers first</li>
-          <li>Seats strictly limited · strong stomachs preferred</li>
-        </ul>
-        <div class="stat-grid">
-          <div class="stat"><div class="num">100%</div><div class="lbl">Consent&#8209;forward · zero animals harmed in the concept</div></div>
-          <div class="stat"><div class="num">∞</div><div class="lbl">Ethical questions served per course</div></div>
-        </div>
-        <p class="mono" style="font-size:0.7rem;letter-spacing:0.1em;color:var(--muted-ink);text-transform:uppercase;margin-top:1.6rem;">* No human is harmed. The provocation is the point.</p>
-      </div>
-    </div>
-  </div>
-</section>
+    </article>
 
-<!-- warning tape -->
-<div class="warn-tape" aria-hidden="true"><div class="tt"><span>⚠ FOR RESEARCH USE ONLY</span><span>⚠ NOT FOR HUMAN CONSUMPTION</span><span>⚠ THE PROVOCATION IS THE POINT</span><span>⚠ CONSENT IS THE ART</span><span>⚠ FOR RESEARCH USE ONLY</span><span>⚠ NOT FOR HUMAN CONSUMPTION</span><span>⚠ THE PROVOCATION IS THE POINT</span><span>⚠ CONSENT IS THE ART</span></div></div>
+    <!-- JOIN -->
+    <article class="pane" data-pane="join">
+      <section class="signup">
+        <h2>Join the<br><em>Colony</em></h2>
+        <p>Drops are small, unannounced, and disappear fast. Get the coordinates before the rest of the internet does.</p>
+        <form class="form" id="joinform" name="polygenik-signup" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="return joinColony(event)">
+          <input type="hidden" name="form-name" value="polygenik-signup" />
+          <p hidden aria-hidden="true" style="display:none"><label>Don't fill this out: <input name="bot-field" /></label></p>
+          <input type="hidden" name="source" value="polygenik.com" />
+          <input type="email" name="email" id="joinemail" placeholder="you@lab.bio" required aria-label="Email address">
+          <button type="submit">Inoculate Me</button>
+        </form>
+        <p class="form-note">No spam. No prescriptions. Occasional biohazards.</p>
+        <p id="signup-ok">◉ Sample logged. You're in the culture now — watch your inbox.</p>
+      </section>
+    </article>
 
-<!-- ── THE SLATE ── -->
-<section class="slate" id="slate">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <p class="sec-eyebrow">The Slate — Loading</p>
-        <h2 class="sec-title">Also in the<br>incubator</h2>
-      </div>
-      <p class="sec-note">Beyond the drops: a shop, a set of free instruments, and two institutions we're standing up.</p>
-    </div>
-    <div class="slate-grid">
-
-      <a class="slate-card" href="research-use-only.html">
-        <div class="slate-cat">Shop · Editions</div>
-        <h4>For Research Use Only</h4>
-        <p>The sticker that removes a thing from the world of consequences. Submit any object for free certification. The public register is the artwork.</p>
-        <div class="slate-status">Shipping first →</div>
-      </a>
-
-      <a class="slate-card" href="bsl-8.html">
-        <div class="slate-cat">Shop · Merch</div>
-        <h4>BSL-8</h4>
-        <p>Containment, signage and PPE for a biosafety level that does not exist. Compliant with no standard currently in force. PO accepted.</p>
-        <div class="slate-status">Shipping soon →</div>
-      </a>
-
-      <a class="slate-card" href="insulin-two-prices.html">
-        <div class="slate-cat">Edition · Sculpture</div>
-        <h4>Insulin, Two Prices</h4>
-        <p>Two identical vials on one plinth, priced at what the same molecule costs in two countries. The argument is arithmetic. Edition of 50.</p>
-        <div class="slate-status">In fabrication →</div>
-      </a>
-
-      <a class="slate-card" href="reviewer-2.html">
-        <div class="slate-cat">Free Tool</div>
-        <h4>Reviewer 2</h4>
-        <p>Submit your paper. Get rejected. Instantly. Pick your antagonist — the Territorialist, the Methodologist, the Philosopher. There is no accept path.</p>
-        <div class="slate-status">Play now →</div>
-      </a>
-
-      <a class="slate-card" href="this-enzyme.html">
-        <div class="slate-cat">Free Tool · with Binomica</div>
-        <h4>This Enzyme Does Not Exist</h4>
-        <p>Infinite generated enzymes — none real, all beautiful, each downloadable as a PDB. In collaboration with Binomica Labs.</p>
-        <div class="slate-status">Explore →</div>
-      </a>
-
-      <a class="slate-card" href="accurate-astrology.html">
-        <div class="slate-cat">Free Tool</div>
-        <h4>Scientifically Accurate Astrology</h4>
-        <p>Your birthday really does predict your life — through school cutoffs, gestational vitamin D and seasonal exposure, not Saturn. Every claim cited; nothing stored.</p>
-        <div class="slate-status">Cast the chart →</div>
-      </a>
-
-      <a class="slate-card" href="fda-forever.html">
-        <div class="slate-cat">Free Game · with Aileron</div>
-        <h4>FDA: Forever Doesn't Allow</h4>
-        <p>A clickthrough game about the gap between a therapy existing and a patient reaching it. Every mechanic is a real, cited catch&#8209;22, aimed squarely at the institution.</p>
-        <div class="slate-status">Play now →</div>
-      </a>
-
-      <a class="slate-card" href="polygenik-irb.html">
-        <div class="slate-cat">Institution</div>
-        <h4>The Polygenik IRB</h4>
-        <p>A review board for work no one is required to submit. Submit anyway. Every verdict published in full — including the ones against us. Carries no legal weight whatsoever.</p>
-        <div class="slate-status">Read the register →</div>
-      </a>
-
-      <a class="slate-card" href="methods-madness.html">
-        <div class="slate-cat">Journal · Publishing</div>
-        <h4>Methods + Madness</h4>
-        <p>A journal of failed experiments and negative results, peer-reviewed where it matters and printed like a fashion magazine. Two issues a year, numbered, capped.</p>
-        <div class="slate-status">Vol. 1 loading →</div>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<!-- ── LINEAGE ── -->
-<section class="lineage" id="lineage">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <p class="sec-eyebrow">Standing on the Shoulders of Provocateurs</p>
-        <h2 class="sec-title">The<br>Lineage</h2>
-      </div>
-      <p class="sec-note">We didn't invent trouble. We're just running it through a bioreactor.</p>
-    </div>
-    <div class="lin-grid">
-      <div class="lin-card">
-        <div class="yr">2019 — · BROOKLYN</div>
-        <h4>MSCHF</h4>
-        <div class="who">Numbered "drops" · Satan Shoes · Big Red Boots</div>
-        <p>The blueprint: release provocations as scarce, numbered products and let the internet do the arguing. Critique capitalism by out&#8209;performing it. We swapped sneakers for cell cultures.</p>
-      </div>
-      <div class="lin-card">
-        <div class="yr">2014 — · CONCEPT</div>
-        <h4>BiteLabs</h4>
-        <div class="who">Salami from A&#8209;list tissue</div>
-        <p>A slick startup pitch to grow celebrity salami — half hoax, half market test. It proved a website and a provocation could force a global conversation about celebrity, consent, and appetite.</p>
-      </div>
-      <div class="lin-card">
-        <div class="yr">2020 — · DESIGN MUSEUM</div>
-        <h4>Ouroboros Steak</h4>
-        <div class="who">Telhan · Pelling · Knight</div>
-        <p>A grow&#8209;your&#8209;own kit for steaks made from your own cells — "technically" not cannibalism. Nominated for Design of the Year. The direct ancestor of our tasting menu.</p>
-      </div>
-      <div class="lin-card">
-        <div class="yr">2003 — · SYMBIOTICA</div>
-        <h4>Disembodied Cuisine</h4>
-        <div class="who">Oron Catts &amp; Ionat Zurr</div>
-        <p>Frog steaks grown in a gallery bioreactor, then cooked and eaten — the first humans to eat in&#8209;vitro meat, a decade before the lab&#8209;grown burger. They coined the "semi&#8209;living" and put biology on the gallery wall. Our tasting menu's true ancestor.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── ABOUT ── -->
-<section class="about" id="about">
-  <div class="wrap">
-    <div class="about-grid">
-      <div>
-        <h2>We operate out of a <em>vertical village.</em></h2>
-        <p>Polygenik is based at <b>Frontier Tower</b> — sixteen floors of deep&#8209;tech founders, biohackers and artists at 995 Market Street, San Francisco. Our lab lives on the 8th floor. Some nights it's a lab. Some nights it's a dancefloor. The difference is mostly the lighting.</p>
-        <p>We believe the most important biotech debates shouldn't happen in a subcommittee — they should happen at a party, with the actual technology in the room. So we <b>run the real experiment</b>, throw the doors open, and turn the ethics into an evening you can't stop talking about.</p>
-        <p>Founded in the tradition of the biopunk and DIY&#8209;bio movements: <b>curiosity first, permission later, spectacle always.</b></p>
-      </div>
-      <div>
-        <div class="facts">
-          <div class="fact"><span class="k">Collective</span><span class="v">POLYGENIK</span></div>
-          <div class="fact"><span class="k">Discipline</span><span class="v">Biotech / Art / Events</span></div>
-          <div class="fact"><span class="k">HQ</span><span class="v">Frontier Tower · SF</span></div>
-          <div class="fact"><span class="k">Location</span><span class="v">995 Market St · Flr 08</span></div>
-          <div class="fact"><span class="k">Drops shipped</span><span class="v">002 &amp; counting</span></div>
-          <div class="fact"><span class="k">Medium</span><span class="v">Provocation</span></div>
-          <div class="fact"><span class="k">Warranty</span><span class="v">For research use only</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── SIGNUP ── -->
-<section class="signup" id="join">
-  <div class="wrap">
-    <h2>Join the<br><em>Colony</em></h2>
-    <p>Drops are small, unannounced, and disappear fast. Get the coordinates before the rest of the internet does.</p>
-    <form class="form" id="joinform" name="polygenik-signup" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="return joinColony(event)">
-      <input type="hidden" name="form-name" value="polygenik-signup" />
-      <p hidden aria-hidden="true" style="display:none"><label>Don't fill this out: <input name="bot-field" /></label></p>
-      <input type="hidden" name="source" value="polygenik.com" />
-      <input type="email" name="email" id="joinemail" placeholder="you@lab.bio" required aria-label="Email address">
-      <button type="submit">Inoculate Me</button>
-    </form>
-    <p class="form-note">No spam. No prescriptions. Occasional biohazards.</p>
-    <p id="signup-ok">◉ Sample logged. You're in the culture now — watch your inbox.</p>
-  </div>
-</section>
+  </section>
+</main>
 
 <!-- ── FOOTER ── -->
 <footer>
@@ -908,13 +809,6 @@
       </div>
       <div class="foot-links">
         <a href="studio.html">The Collection</a>
-        <a href="#manifesto">Manifesto</a>
-        <a href="#drops">Drops</a>
-        <a href="#pharma">People's Pharma</a>
-        <a href="#peptide">Peptide Rave</a>
-        <a href="#meat">Celebrity Meat</a>
-        <a href="#slate">The Slate</a>
-        <a href="#lineage">Lineage</a>
         <a href="mailto:hello@biopunklab.com">Email</a>
         <a href="https://instagram.com/polygenik" target="_blank" rel="noopener">Instagram</a>
         <a href="https://twitter.com/polygenik" target="_blank" rel="noopener">X / Twitter</a>
@@ -928,21 +822,13 @@
 </footer>
 
 <script>
-/* ── mobile nav ── */
-(function(){
-  var t=document.getElementById('navtoggle'),l=document.getElementById('navlinks');
-  if(t){t.addEventListener('click',function(){l.classList.toggle('open');t.textContent=l.classList.contains('open')?'Close ×':'Menu +';});
-  l.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){l.classList.remove('open');t.textContent='Menu +';});});}
-})();
-
 /* ── signup ── */
 function joinColony(e){
   e.preventDefault();
   var f=document.getElementById('joinform'),ok=document.getElementById('signup-ok');
   function done(){f.style.display='none';ok.style.display='block';}
   fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
-    .then(done)
-    .catch(done);
+    .then(done).catch(done);
   return false;
 }
 
@@ -951,196 +837,154 @@ function joinColony(e){
   var d=document.getElementById('cd-d'),h=document.getElementById('cd-h'),
       m=document.getElementById('cd-m'),s=document.getElementById('cd-s');
   if(!d)return;
-  // target: a fixed future window that rolls forward so it never expires visually
   var base=new Date('2026-10-31T20:00:00-07:00').getTime();
   function pad(n){return String(n).padStart(2,'0');}
   function tick(){
     var now=Date.now(),diff=base-now;
-    if(diff<0){base+=1000*60*60*24*90;diff=base-now;} // roll another quarter
-    var dd=Math.floor(diff/86400000),
-        hh=Math.floor(diff%86400000/3600000),
-        mm=Math.floor(diff%3600000/60000),
-        ss=Math.floor(diff%60000/1000);
+    if(diff<0){base+=1000*60*60*24*90;diff=base-now;}
+    var dd=Math.floor(diff/86400000),hh=Math.floor(diff%86400000/3600000),
+        mm=Math.floor(diff%3600000/60000),ss=Math.floor(diff%60000/1000);
     d.textContent=pad(dd);h.textContent=pad(hh);m.textContent=pad(mm);s.textContent=pad(ss);
   }
   tick();setInterval(tick,1000);
 })();
 
-/* ── hero molecular field ── */
+/* ── GENOME CONSOLE ── */
 (function(){
-  var c=document.getElementById('mol');
-  if(!c||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var ctx=c.getContext('2d'),W,H,DPR=Math.min(window.devicePixelRatio||1,2),pts=[],raf;
-  var ACID='rgba(170,212,0,';
-  function resize(){
-    W=c.clientWidth;H=c.clientHeight;
-    c.width=W*DPR;c.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
-    var n=Math.round(Math.min(64,W/22));
-    pts=[];
-    for(var i=0;i<n;i++){
-      pts.push({x:Math.random()*W,y:Math.random()*H,
-        vx:(Math.random()-0.5)*0.28,vy:(Math.random()-0.5)*0.28,
-        r:Math.random()*1.7+1.1});
-    }
-  }
-  function step(){
-    ctx.clearRect(0,0,W,H);
-    for(var i=0;i<pts.length;i++){
-      var p=pts[i];p.x+=p.vx;p.y+=p.vy;
-      if(p.x<0||p.x>W)p.vx*=-1;
-      if(p.y<0||p.y>H)p.vy*=-1;
-      for(var j=i+1;j<pts.length;j++){
-        var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,dist=Math.sqrt(dx*dx+dy*dy);
-        if(dist<118){
-          ctx.strokeStyle='rgba(11,11,11,'+(0.12*(1-dist/118))+')';
-          ctx.lineWidth=1;
-          ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();
-        }
-      }
-    }
-    for(var k=0;k<pts.length;k++){
-      var pp=pts[k];
-      ctx.beginPath();ctx.arc(pp.x,pp.y,pp.r,0,6.283);
-      ctx.fillStyle=k%5===0?ACID+'0.85)':'rgba(11,11,11,0.35)';
-      ctx.fill();
-    }
-    raf=requestAnimationFrame(step);
-  }
-  var ro=new ResizeObserver(resize);ro.observe(c);
-  resize();step();
-})();
-</script>
-
-<!-- ══════════ DNA GENOME MENU ══════════ -->
-<div class="dna-overlay" id="dnaOverlay" role="dialog" aria-modal="true" aria-label="Genome menu" aria-hidden="true">
-  <button class="dna-close" id="dnaClose" aria-label="Close genome menu">esc &times;</button>
-  <div class="dna-head">
-    <p class="dna-kicker">&#x25C9; The Genome</p>
-    <h2 class="dna-title">Express a <span>base pair</span></h2>
-    <p class="dna-sub">Every rung is a different activation. The strand mutates on its own &mdash; hover to transcribe, click a base pair to express it.</p>
-  </div>
-  <div class="dna-stage" id="dnaStage"></div>
-  <div class="dna-readout"><span>SELECTED</span> <span class="rv" id="dnaReadout">&mdash; choose a base pair</span><span class="rb">A&middot;T &nbsp; G&middot;C</span></div>
-</div>
-
-<script>
-(function(){
-  var NSURI='http://www.w3.org/2000/svg';
-  var overlay=document.getElementById('dnaOverlay'),
-      stage=document.getElementById('dnaStage'),
-      openBtn=document.getElementById('dnaOpen'),
-      closeBtn=document.getElementById('dnaClose'),
+  var NS='http://www.w3.org/2000/svg';
+  var svg=document.getElementById('dnaSvg'),
+      host=document.getElementById('helixStage'),
+      stage=document.getElementById('stage'),
       readout=document.getElementById('dnaReadout');
-  if(!overlay||!stage||!openBtn) return;
+  if(!svg||!host||!stage)return;
 
   var GENOME=[
-    {n:'Manifesto',href:'#manifesto'},
-    {n:'Drops',href:'#drops'},
-    {n:'The Slate',href:'#slate'},
-    {n:'The Collection',href:'studio.html'},
-    {n:'The Lab',href:'#about'},
-    {n:'Join the Colony',href:'#join'},
-    {n:"The People's Pharma",href:'#pharma'},
-    {n:'Chinese Peptide Rave',href:'#peptide'},
-    {n:'Celebrity Meat Tasting',href:'#meat'},
-    {n:'For Research Use Only',href:'research-use-only.html'},
-    {n:'BSL-8',href:'bsl-8.html'},
-    {n:'Insulin, Two Prices',href:'insulin-two-prices.html'},
-    {n:'Honest Placebo',href:'honest-placebo.html'},
-    {n:'Legendairy',href:'legendairy.html'},
-    {n:'The Freezer',href:'the-freezer.html'},
-    {n:'The Polygenik IRB',href:'polygenik-irb.html'},
-    {n:'Extinction Credits',href:'extinction-credits.html'},
-    {n:'Accurate Astrology',href:'accurate-astrology.html'},
-    {n:'Reviewer 2',href:'reviewer-2.html'},
-    {n:'This Enzyme',href:'this-enzyme.html'},
-    {n:'FDA: The Game',href:'fda-forever.html'},
-    {n:'Methods + Madness',href:'methods-madness.html'},
-    {n:'Communion',href:'communion.html'}
+    {n:'Manifesto',p:'manifesto'},
+    {n:"The People's Pharma",p:'pharma'},
+    {n:'Chinese Peptide Rave',p:'peptide'},
+    {n:'Celebrity Meat Tasting',p:'meat'},
+    {n:'The Freezer',p:'freezer'},
+    {n:'Honest Placebo',p:'placebo'},
+    {n:'Extinction Credits',p:'extinction'},
+    {n:'Classified',p:'classified'},
+    {n:'For Research Use Only',p:'ruo'},
+    {n:'BSL-8',p:'bsl8'},
+    {n:'Insulin, Two Prices',p:'insulin'},
+    {n:'Reviewer 2',p:'reviewer2'},
+    {n:'This Enzyme',p:'enzyme'},
+    {n:'Accurate Astrology',p:'astrology'},
+    {n:'FDA: The Game',p:'fda'},
+    {n:'Legendairy',p:'legendairy'},
+    {n:'Communion',p:'communion'},
+    {n:'The Polygenik IRB',p:'irb'},
+    {n:'Methods + Madness',p:'methods'},
+    {n:'The Lineage',p:'lineage'},
+    {n:'The Lab',p:'about'},
+    {n:'The Collection',p:'collection'},
+    {n:'Join the Colony',p:'join'}
   ];
-  var BASES=['A','T','G','C'], COMP={A:'T',T:'A',G:'C',C:'G'},
+  var N=GENOME.length;
+  var BASES=['A','T','G','C'],COMP={A:'T',T:'A',G:'C',C:'G'},
       COLOR={A:'#c9f227',T:'#35d0e0',G:'#ff3d68',C:'#b26bff'},
       reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var svg,backL,backR,rungs=[],built=false,raf=0,lastMut=0;
-  var stageW,HX,A,SP,TOP=22,BOT=44,H,labelX,fs;
-  function el(t){return document.createElementNS(NSURI,t);}
+  var panes={};
+  [].forEach.call(stage.querySelectorAll('.pane'),function(el){panes[el.getAttribute('data-pane')]=el;});
+
+  var backL,backR,rungs=[],raf=0,lastMut=0,locked='intro';
+  var W,H,HX,A,SP,TOP=22,BOT=16,labelX,fs;
+  function el(t){return document.createElementNS(NS,t);}
+
+  function showPane(id){
+    var el=panes[id]||panes.intro;
+    for(var k in panes){panes[k].classList.toggle('active',panes[k]===el);}
+  }
+  function setReadout(t){readout.textContent=t;}
+  function go(id,isLock){
+    showPane(id);
+    if(isLock){
+      locked=id;
+      if(window.innerWidth<=900){ stage.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); }
+    }
+  }
 
   function build(){
-    svg=el('svg'); svg.setAttribute('id','dnaSvg');
-    backL=el('polyline'); backR=el('polyline');
+    backL=el('polyline');backR=el('polyline');
     [backL,backR].forEach(function(b){b.setAttribute('fill','none');b.setAttribute('stroke-width','2');b.setAttribute('stroke-linejoin','round');b.setAttribute('pointer-events','none');});
     backL.setAttribute('stroke','rgba(201,242,39,0.45)');
-    backR.setAttribute('stroke','rgba(236,231,218,0.28)');
-    svg.appendChild(backL); svg.appendChild(backR);
+    backR.setAttribute('stroke','rgba(236,231,218,0.26)');
+    svg.appendChild(backL);svg.appendChild(backR);
     rungs=GENOME.map(function(d,i){
-      var a=el('a'); a.setAttribute('href',d.href); a.setAttribute('tabindex','0'); a.setAttribute('aria-label',d.n);
+      var a=el('a');a.setAttribute('tabindex','0');a.setAttribute('role','listitem');a.setAttribute('aria-label',d.n);
       var bond=el('line'),nl=el('circle'),nr=el('circle'),bl=el('text'),br=el('text'),idx=el('text'),label=el('text'),hit=el('rect');
-      bond.setAttribute('stroke-width','2'); bond.setAttribute('pointer-events','none');
-      nl.setAttribute('pointer-events','none'); nr.setAttribute('pointer-events','none');
-      [bl,br].forEach(function(t){t.setAttribute('font-family',"'IBM Plex Mono',monospace");t.setAttribute('font-size','8.5');t.setAttribute('font-weight','600');t.setAttribute('text-anchor','middle');t.setAttribute('fill','#0b0b0b');t.setAttribute('pointer-events','none');});
-      idx.textContent=(i+1<10?'0':'')+(i+1); idx.setAttribute('font-family',"'IBM Plex Mono',monospace"); idx.setAttribute('font-size','11'); idx.setAttribute('fill','rgba(236,231,218,0.33)'); idx.setAttribute('pointer-events','none');
-      label.textContent=d.n; label.setAttribute('font-family',"'Archivo',system-ui,sans-serif"); label.setAttribute('font-weight','800'); label.setAttribute('letter-spacing','-0.01em'); label.setAttribute('fill','rgba(236,231,218,0.84)'); label.setAttribute('pointer-events','none');
-      hit.setAttribute('fill','transparent'); hit.setAttribute('pointer-events','all');
+      bond.setAttribute('stroke-width','2');bond.setAttribute('pointer-events','none');
+      nl.setAttribute('pointer-events','none');nr.setAttribute('pointer-events','none');
+      [bl,br].forEach(function(t){t.setAttribute('font-family',"'IBM Plex Mono',monospace");t.setAttribute('font-size','8');t.setAttribute('font-weight','600');t.setAttribute('text-anchor','middle');t.setAttribute('fill','#09090a');t.setAttribute('pointer-events','none');});
+      idx.textContent=(i+1<10?'0':'')+(i+1);idx.setAttribute('font-family',"'IBM Plex Mono',monospace");idx.setAttribute('font-size','9');idx.setAttribute('fill','rgba(236,231,218,0.33)');idx.setAttribute('pointer-events','none');
+      label.textContent=d.n;label.setAttribute('font-family',"'Archivo',system-ui,sans-serif");label.setAttribute('font-weight','800');label.setAttribute('letter-spacing','-0.01em');label.setAttribute('fill','rgba(236,231,218,0.84)');label.setAttribute('pointer-events','none');
+      hit.setAttribute('fill','transparent');hit.setAttribute('pointer-events','all');
       a.appendChild(bond);a.appendChild(nl);a.appendChild(nr);a.appendChild(bl);a.appendChild(br);a.appendChild(idx);a.appendChild(label);a.appendChild(hit);
       svg.appendChild(a);
-      var o={a:a,bond:bond,nl:nl,nr:nr,bl:bl,br:br,idx:idx,label:label,hit:hit,base:BASES[i%4],y:0,hover:false,mutEnd:0,mutTo:null};
-      a.addEventListener('mouseenter',function(){o.hover=true;readout.textContent=d.n;});
-      a.addEventListener('mouseleave',function(){o.hover=false;});
-      a.addEventListener('focus',function(){o.hover=true;readout.textContent=d.n;});
-      a.addEventListener('blur',function(){o.hover=false;});
-      a.addEventListener('click',function(e){e.preventDefault();activate(d.href);});
-      a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();activate(d.href);}});
+      var o={bond:bond,nl:nl,nr:nr,bl:bl,br:br,idx:idx,label:label,hit:hit,base:BASES[i%4],y:0,hover:false,mutEnd:0,mutTo:null};
+      a.addEventListener('mouseenter',function(){o.hover=true;setReadout(d.n);showPane(d.p);});
+      a.addEventListener('mouseleave',function(){o.hover=false;showPane(locked);});
+      a.addEventListener('focus',function(){o.hover=true;setReadout(d.n);showPane(d.p);});
+      a.addEventListener('blur',function(){o.hover=false;showPane(locked);});
+      a.addEventListener('click',function(e){e.preventDefault();setReadout(d.n);go(d.p,true);});
+      a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setReadout(d.n);go(d.p,true);}});
       return o;
     });
-    stage.appendChild(svg); built=true;
   }
 
   function layout(){
-    stageW=stage.clientWidth||window.innerWidth;
-    HX=Math.min(104,Math.max(58,stageW*0.15));
-    A=Math.min(60,Math.max(30,stageW*0.095));
-    SP=stageW<560?50:58; fs=stageW<560?14:19; labelX=HX+A+22;
-    H=TOP+(GENOME.length-1)*SP+BOT;
-    svg.setAttribute('width',stageW); svg.setAttribute('height',H); svg.setAttribute('viewBox','0 0 '+stageW+' '+H);
+    W=host.clientWidth||360;H=host.clientHeight||560;
+    HX=Math.max(54,Math.min(96,W*0.22));
+    A=Math.max(22,Math.min(42,W*0.09));
+    SP=(H-TOP-BOT)/(N-1);
+    fs=SP<24?10:(SP<30?11:12);
+    labelX=HX+A+12;
+    svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);
     rungs.forEach(function(o,i){
-      var y=TOP+i*SP; o.y=y;
-      o.hit.setAttribute('x',0); o.hit.setAttribute('y',Math.max(0,y-SP/2)); o.hit.setAttribute('width',stageW); o.hit.setAttribute('height',SP);
-      o.idx.setAttribute('x',14); o.idx.setAttribute('y',y+4);
-      o.label.setAttribute('x',labelX); o.label.setAttribute('y',y+fs*0.34); o.label.setAttribute('font-size',fs);
+      var y=TOP+i*SP;o.y=y;
+      o.hit.setAttribute('x',0);o.hit.setAttribute('y',Math.max(0,y-SP/2));o.hit.setAttribute('width',W);o.hit.setAttribute('height',SP);
+      o.idx.setAttribute('x',8);o.idx.setAttribute('y',y+3.2);
+      o.label.setAttribute('x',labelX);o.label.setAttribute('y',y+fs*0.34);o.label.setAttribute('font-size',fs);
     });
   }
 
   function frame(now){
     var t=now*0.001,lp=[],rp=[];
     for(var i=0;i<rungs.length;i++){
-      var o=rungs[i], ph=reduce?(i*0.6):(t*2.2+i*0.55), s=Math.sin(ph), c=Math.cos(ph), y=o.y;
-      var lx=HX+s*A, rx=HX-s*A, dL=(c+1)/2, dR=(1-c)/2;
-      var glit=(!reduce&&o.mutEnd>now), baseL;
-      if(glit){ baseL=BASES[(Math.random()*4)|0]; }
-      else { if(o.mutEnd&&o.mutTo){o.base=o.mutTo;o.mutTo=null;o.mutEnd=0;} baseL=o.base; }
+      var o=rungs[i],ph=reduce?(i*0.6):(t*2.2+i*0.55),s=Math.sin(ph),c=Math.cos(ph),y=o.y;
+      var lx=HX+s*A,rx=HX-s*A,dL=(c+1)/2,dR=(1-c)/2;
+      var glit=(!reduce&&o.mutEnd>now),baseL;
+      if(glit){baseL=BASES[(Math.random()*4)|0];}
+      else{if(o.mutEnd&&o.mutTo){o.base=o.mutTo;o.mutTo=null;o.mutEnd=0;}baseL=o.base;}
       var baseR=COMP[baseL];
-      o.nl.setAttribute('cx',lx); o.nl.setAttribute('cy',y); o.nl.setAttribute('r',(3.5+dL*4.5).toFixed(2)); o.nl.setAttribute('fill',glit?'#fff':COLOR[baseL]); o.nl.setAttribute('opacity',(0.5+dL*0.5).toFixed(2));
-      o.nr.setAttribute('cx',rx); o.nr.setAttribute('cy',y); o.nr.setAttribute('r',(3.5+dR*4.5).toFixed(2)); o.nr.setAttribute('fill',glit?'#fff':COLOR[baseR]); o.nr.setAttribute('opacity',(0.5+dR*0.5).toFixed(2));
-      o.bl.textContent=baseL; o.bl.setAttribute('x',lx); o.bl.setAttribute('y',y+3); o.bl.setAttribute('opacity',(dL*dL).toFixed(2));
-      o.br.textContent=baseR; o.br.setAttribute('x',rx); o.br.setAttribute('y',y+3); o.br.setAttribute('opacity',(dR*dR).toFixed(2));
-      o.bond.setAttribute('x1',lx); o.bond.setAttribute('y1',y); o.bond.setAttribute('x2',rx); o.bond.setAttribute('y2',y);
-      o.bond.setAttribute('stroke', o.hover?'#c9f227':(glit?'#ff3d68':'rgba(236,231,218,0.5)')); o.bond.setAttribute('opacity',(0.2+Math.abs(s)*0.45).toFixed(2));
-      o.label.setAttribute('fill', o.hover?'#c9f227':'rgba(236,231,218,0.84)'); o.label.setAttribute('font-size', o.hover?(fs+3):fs);
-      lp.push(lx.toFixed(1)+','+y); rp.push(rx.toFixed(1)+','+y);
+      o.nl.setAttribute('cx',lx);o.nl.setAttribute('cy',y);o.nl.setAttribute('r',(3+dL*4).toFixed(2));o.nl.setAttribute('fill',glit?'#fff':COLOR[baseL]);o.nl.setAttribute('opacity',(0.5+dL*0.5).toFixed(2));
+      o.nr.setAttribute('cx',rx);o.nr.setAttribute('cy',y);o.nr.setAttribute('r',(3+dR*4).toFixed(2));o.nr.setAttribute('fill',glit?'#fff':COLOR[baseR]);o.nr.setAttribute('opacity',(0.5+dR*0.5).toFixed(2));
+      o.bl.textContent=baseL;o.bl.setAttribute('x',lx);o.bl.setAttribute('y',y+2.8);o.bl.setAttribute('opacity',(dL*dL).toFixed(2));
+      o.br.textContent=baseR;o.br.setAttribute('x',rx);o.br.setAttribute('y',y+2.8);o.br.setAttribute('opacity',(dR*dR).toFixed(2));
+      o.bond.setAttribute('x1',lx);o.bond.setAttribute('y1',y);o.bond.setAttribute('x2',rx);o.bond.setAttribute('y2',y);
+      o.bond.setAttribute('stroke',o.hover?'#c9f227':(glit?'#ff3d68':'rgba(236,231,218,0.5)'));o.bond.setAttribute('opacity',(0.2+Math.abs(s)*0.45).toFixed(2));
+      o.label.setAttribute('fill',o.hover?'#c9f227':'rgba(236,231,218,0.84)');
+      lp.push(lx.toFixed(1)+','+y);rp.push(rx.toFixed(1)+','+y);
     }
-    backL.setAttribute('points',lp.join(' ')); backR.setAttribute('points',rp.join(' '));
-    if(!reduce && now-lastMut>420){ lastMut=now; var k=(Math.random()*rungs.length)|0; rungs[k].mutTo=BASES[(Math.random()*4)|0]; rungs[k].mutEnd=now+360; }
+    backL.setAttribute('points',lp.join(' '));backR.setAttribute('points',rp.join(' '));
+    if(!reduce&&now-lastMut>420){lastMut=now;var k=(Math.random()*rungs.length)|0;rungs[k].mutTo=BASES[(Math.random()*4)|0];rungs[k].mutEnd=now+360;}
     raf=requestAnimationFrame(frame);
   }
 
-  function activate(href){ close(); if(href.charAt(0)==='#'){ setTimeout(function(){location.hash=href;},70); } else { location.href=href; } }
-  function open(){ if(!built) build(); overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false'); document.documentElement.style.overflow='hidden'; layout(); lastMut=0; if(!raf) raf=requestAnimationFrame(frame); setTimeout(function(){closeBtn.focus();},30); }
-  function close(){ overlay.classList.remove('open'); overlay.setAttribute('aria-hidden','true'); document.documentElement.style.overflow=''; if(raf){cancelAnimationFrame(raf);raf=0;} try{openBtn.focus();}catch(e){} }
-  openBtn.addEventListener('click',open);
-  closeBtn.addEventListener('click',close);
-  overlay.addEventListener('click',function(e){ if(e.target===overlay||e.target===stage) close(); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&overlay.classList.contains('open')) close(); });
-  window.addEventListener('resize',function(){ if(built&&overlay.classList.contains('open')) layout(); });
+  build();layout();showPane('intro');
+  if(reduce){frame(0);} else {raf=requestAnimationFrame(frame);}
+  var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(layout,120);});
+
+  /* intra-pane links (e.g. "Join the revolution") */
+  stage.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('.pane-link');
+    if(a){e.preventDefault();go(a.getAttribute('data-go'),true);}
+  });
+  var bh=document.getElementById('brandHome');
+  if(bh)bh.addEventListener('click',function(e){e.preventDefault();setReadout('— choose a base pair');go('intro',true);});
 })();
 </script>
 </body>
