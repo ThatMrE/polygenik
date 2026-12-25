@@ -362,8 +362,8 @@
 <!-- ── TICKER ── -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span>◉ POLYGENIK</span><span>A BIOTECH ART COLLECTIVE</span><span>SAN FRANCISCO · FRONTIER TOWER</span><span><b>FOR RESEARCH USE ONLY</b></span><span>THE GENOME IS THE MENU — EXPRESS A BASE PAIR</span><span>NOT FOR HUMAN CONSUMPTION*</span>
-    <span>◉ POLYGENIK</span><span>A BIOTECH ART COLLECTIVE</span><span>SAN FRANCISCO · FRONTIER TOWER</span><span><b>FOR RESEARCH USE ONLY</b></span><span>THE GENOME IS THE MENU — EXPRESS A BASE PAIR</span><span>NOT FOR HUMAN CONSUMPTION*</span>
+    <span>◉ POLYGENIK</span><span>A BIOTECH ART COLLECTIVE</span><span>SAN FRANCISCO · FRONTIER TOWER</span><span><b>FOR RESEARCH USE ONLY</b></span><span>EXPRESS A BASE PAIR</span><span>NOT FOR HUMAN CONSUMPTION*</span>
+    <span>◉ POLYGENIK</span><span>A BIOTECH ART COLLECTIVE</span><span>SAN FRANCISCO · FRONTIER TOWER</span><span><b>FOR RESEARCH USE ONLY</b></span><span>EXPRESS A BASE PAIR</span><span>NOT FOR HUMAN CONSUMPTION*</span>
   </div>
 </div>
 
@@ -371,7 +371,7 @@
 <nav>
   <div class="wrap nav-inner">
     <a href="#" class="brand" id="brandHome"><span class="mark"></span>POLYGENIK</a>
-    <div class="nav-hint" aria-hidden="true"><span class="hx">&#x2B21;</span> The genome is the menu &middot; <span class="hx2">hover &middot; click</span></div>
+    <div class="nav-hint" aria-hidden="true"><span class="hx">&#x2B21;</span> <span class="hx2">hover &middot; click to express</span></div>
   </div>
 </nav>
 
@@ -968,17 +968,17 @@ function joinColony(e){
   function frame(now){
     var t=now*0.001,lp=[],rp=[];
     for(var i=0;i<rungs.length;i++){
-      var o=rungs[i],ph=t*0.4+i*0.5,s=Math.sin(ph),c=Math.cos(ph),y=o.y;
+      var o=rungs[i],ph=t*0.28+i*0.5,s=Math.sin(ph),c=Math.cos(ph),y=o.y;
       var lx=HX+s*A,rx=HX-s*A,dL=(c+1)/2,dR=(1-c)/2;
       var glit=(!reduce&&o.mutEnd>now),baseL;
       var hv=(o.hover&&!reduce);
-      var pulse=reduce?0:(hv?(0.5+0.5*Math.sin(now*0.009)):(0.5+0.5*Math.sin(now*0.0045+i*0.55)));
-      var pr=1+pulse*(hv?0.95:0.6);
+      var pulse=hv?(0.5+0.5*Math.sin(now*0.009)):0;
+      var pr=1+pulse*0.95;
       if(glit){baseL=BASES[(Math.random()*4)|0];}
       else{if(o.mutEnd&&o.mutTo){o.base=o.mutTo;o.mutTo=null;o.mutEnd=0;}baseL=o.base;}
       var baseR=COMP[baseL];
-      o.nl.setAttribute('cx',lx);o.nl.setAttribute('cy',y);o.nl.setAttribute('r',((4+dL*6)*pr*nodeScale).toFixed(2));o.nl.setAttribute('fill',glit?'#fff':COLOR[baseL]);o.nl.setAttribute('opacity',(hv?(0.7+pulse*0.3):(0.3+dL*0.3+pulse*0.4)).toFixed(2));
-      o.nr.setAttribute('cx',rx);o.nr.setAttribute('cy',y);o.nr.setAttribute('r',((4+dR*6)*pr*nodeScale).toFixed(2));o.nr.setAttribute('fill',glit?'#fff':COLOR[baseR]);o.nr.setAttribute('opacity',(hv?(0.7+pulse*0.3):(0.3+dR*0.3+pulse*0.4)).toFixed(2));
+      o.nl.setAttribute('cx',lx);o.nl.setAttribute('cy',y);o.nl.setAttribute('r',((4+dL*6)*pr*nodeScale).toFixed(2));o.nl.setAttribute('fill',glit?'#fff':COLOR[baseL]);o.nl.setAttribute('opacity',(hv?(0.7+pulse*0.3):(0.5+dL*0.5)).toFixed(2));
+      o.nr.setAttribute('cx',rx);o.nr.setAttribute('cy',y);o.nr.setAttribute('r',((4+dR*6)*pr*nodeScale).toFixed(2));o.nr.setAttribute('fill',glit?'#fff':COLOR[baseR]);o.nr.setAttribute('opacity',(hv?(0.7+pulse*0.3):(0.5+dR*0.5)).toFixed(2));
       o.bl.textContent=baseL;o.bl.setAttribute('x',lx);o.bl.setAttribute('y',y+2.8);o.bl.setAttribute('opacity',(dL*dL).toFixed(2));
       o.br.textContent=baseR;o.br.setAttribute('x',rx);o.br.setAttribute('y',y+2.8);o.br.setAttribute('opacity',(dR*dR).toFixed(2));
       o.bond.setAttribute('x1',lx);o.bond.setAttribute('y1',y);o.bond.setAttribute('x2',rx);o.bond.setAttribute('y2',y);
