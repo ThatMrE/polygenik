@@ -353,6 +353,7 @@
 </style>
 <link rel="canonical" href="https://polygenik.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/view-transitions.css">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="POLYGENIK — A Biotech Art Collective">
 <meta name="twitter:description" content="We stage the experiments culture is too polite to run. Peptide raves. Celebrity meat. For research use only.">
@@ -360,7 +361,7 @@
 <body>
 
 <!-- ── TICKER ── -->
-<div class="ticker" aria-hidden="true">
+<div class="ticker vt-ticker" aria-hidden="true">
   <div class="ticker-track">
     <span>◉ POLYGENIK</span><span>A BIOTECH ART COLLECTIVE</span><span>SAN FRANCISCO · FRONTIER TOWER</span><span><b>FOR RESEARCH USE ONLY</b></span><span>EXPRESS A BASE PAIR</span><span>NOT FOR HUMAN CONSUMPTION*</span>
     <span>◉ POLYGENIK</span><span>A BIOTECH ART COLLECTIVE</span><span>SAN FRANCISCO · FRONTIER TOWER</span><span><b>FOR RESEARCH USE ONLY</b></span><span>EXPRESS A BASE PAIR</span><span>NOT FOR HUMAN CONSUMPTION*</span>
@@ -368,19 +369,19 @@
 </div>
 
 <!-- ── NAV ── -->
-<nav>
+<nav class="vt-header">
   <div class="wrap nav-inner">
-    <a href="#" class="brand" id="brandHome"><span class="mark"></span>POLYGENIK</a>
+    <a href="#" class="brand vt-brand" id="brandHome"><span class="mark"></span>POLYGENIK</a>
     <div class="nav-hint" aria-hidden="true"><span class="hx">&#x2B21;</span> <span class="hx2">hover &middot; click to express</span></div>
   </div>
 </nav>
 
 <!-- ── GENOME CONSOLE ── -->
 <main class="genome">
-  <aside class="helix-col" aria-label="Genome navigation">
+  <aside class="helix-col vt-helix" aria-label="Genome navigation">
     <div class="helix-head">
       <p class="helix-kicker">&#x25C9; The Genome</p>
-      <h2 class="helix-title">Making society <span>mutate</span></h2>
+      <h2 class="helix-title vt-title">Making society <span>mutate</span></h2>
       <p class="helix-sub">Every rung is a different activation. The strand mutates on its own — hover or tap a base pair to express it.</p>
       <div class="helix-legend">
         <span><b class="a">A</b> sections</span>
@@ -389,7 +390,7 @@
         <span><b class="c">C</b> institutions</span>
       </div>
     </div>
-    <div class="helix-stage" id="helixStage">
+    <div class="helix-stage vt-menu" id="helixStage">
       <svg id="dnaSvg" role="list" aria-label="Base pairs"></svg>
     </div>
     <div class="helix-readout"><span class="rv" id="dnaReadout">— choose a base pair</span><span class="rb">A&middot;T&nbsp; G&middot;C</span></div>
@@ -901,14 +902,24 @@ function joinColony(e){
     for(var k in panes){panes[k].classList.toggle('active',panes[k]===el);}
   }
   function setReadout(t){readout.textContent=t;}
+  function canVT(){
+    return !reduce && typeof document.startViewTransition==='function';
+  }
+  function runVT(update){
+    if(!canVT()){update();return;}
+    document.documentElement.classList.add('vt-ready');
+    document.startViewTransition(update);
+  }
   function go(id,isLock){
-    showPane(id);
-    stage.classList.add('revealed');
-    if(isLock){locked=id;}
-    /* reveal the element BELOW the helix: scroll so the content opens near the
-       lower part of the view, keeping the strand visible above it (same page) */
-    var top=stage.getBoundingClientRect().top+window.pageYOffset-Math.round(window.innerHeight*0.32);
-    window.scrollTo({top:Math.max(0,top),behavior:reduce?'auto':'smooth'});
+    runVT(function(){
+      showPane(id);
+      stage.classList.add('revealed');
+      if(isLock){locked=id;}
+      /* reveal the element BELOW the helix: scroll so the content opens near the
+         lower part of the view, keeping the strand visible above it (same page) */
+      var top=stage.getBoundingClientRect().top+window.pageYOffset-Math.round(window.innerHeight*0.32);
+      window.scrollTo({top:Math.max(0,top),behavior:(reduce||canVT())?'auto':'smooth'});
+    });
   }
 
   function build(){
@@ -1001,7 +1012,15 @@ function joinColony(e){
     if(a){e.preventDefault();go(a.getAttribute('data-go'),true);}
   });
   var bh=document.getElementById('brandHome');
-  if(bh)bh.addEventListener('click',function(e){e.preventDefault();locked='';lockedName='';setReadout('— choose a base pair');stage.classList.remove('revealed');window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});});
+  if(bh)bh.addEventListener('click',function(e){
+    e.preventDefault();
+    runVT(function(){
+      locked='';lockedName='';
+      setReadout('— choose a base pair');
+      stage.classList.remove('revealed');
+      window.scrollTo({top:0,behavior:(reduce||canVT())?'auto':'smooth'});
+    });
+  });
 })();
 </script>
 </body>

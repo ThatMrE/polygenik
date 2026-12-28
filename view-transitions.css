@@ -1,0 +1,72 @@
+/* Shared cross-document view transitions for every POLYGENIK page.
+   Both the page you leave and the page you land on must load this file. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 200ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* plus-lighter is the UA default and washes out dark-to-light page swaps. */
+  ::view-transition-image-pair(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-group(site-ticker),
+  ::view-transition-group(site-header),
+  ::view-transition-group(site-brand),
+  ::view-transition-group(genome-helix),
+  ::view-transition-group(genome-menu) {
+    animation-duration: 180ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ::view-transition-image-pair(site-ticker),
+  ::view-transition-image-pair(site-header),
+  ::view-transition-image-pair(site-brand),
+  ::view-transition-image-pair(genome-helix),
+  ::view-transition-image-pair(genome-menu),
+  ::view-transition-old(site-ticker),
+  ::view-transition-new(site-ticker),
+  ::view-transition-old(site-header),
+  ::view-transition-new(site-header),
+  ::view-transition-old(site-brand),
+  ::view-transition-new(site-brand),
+  ::view-transition-old(genome-helix),
+  ::view-transition-new(genome-helix),
+  ::view-transition-old(genome-menu),
+  ::view-transition-new(genome-menu) {
+    mix-blend-mode: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Pair chrome only on the two pages that share the same ticker and nav. */
+.vt-ticker { view-transition-name: site-ticker; }
+body:has(.vt-ticker) .vt-header { view-transition-name: site-header; }
+body:has(.vt-ticker) .vt-brand { view-transition-name: site-brand; }
+
+.vt-helix { view-transition-name: genome-helix; }
+.vt-menu { view-transition-name: genome-menu; }
+
+/* Same-document Genome pane swaps already run a view transition. */
+html.vt-ready .pane.active { animation: none; }

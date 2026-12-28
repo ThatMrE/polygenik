@@ -7,6 +7,7 @@ Live site: [https://polygenik.com](https://polygenik.com)
 ## Local preview
 
 The site has no build step. Serve the repository root, then open the index page.
+Every page loads `view-transitions.css` so same-origin navigations can cross-fade.
 
 ```bash
 python3 -m http.server 8080
