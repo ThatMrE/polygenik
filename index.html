@@ -14,6 +14,10 @@
 <meta property="og:description" content="We stage the experiments culture is too polite to run. Peptide raves. Celebrity meat. For research use only.">
 <meta property="og:site_name" content="POLYGENIK">
 
+<meta property="og:image" content="https://polygenik.com/assets/og-polygenik.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="POLYGENIK Genome double-helix menu, title, and polygenik.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -84,7 +88,7 @@
   .ticker:hover .ticker-track{animation-play-state:paused;}
 
   /* ── NAV ── */
-  nav{
+  nav.vt-header{
     position:sticky;top:0;z-index:50;
     background:rgba(236,231,218,0.86);
     backdrop-filter:blur(10px);
@@ -140,8 +144,11 @@
   .helix-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:0.3rem 1.2rem;margin-top:0.9rem;font-family:var(--mono);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted-ink);}
   .helix-legend b{font-weight:700;}
   .helix-legend .a{color:var(--acid);}.helix-legend .t{color:var(--cyan);}.helix-legend .g{color:var(--flesh);}.helix-legend .c{color:var(--rev);}
-  .helix-stage{flex:1;min-height:0;width:min(620px,94vw);position:relative;padding:0.5rem 0 0.3rem;}
+  .helix-stage{flex:1;min-height:min(62vh,720px);width:min(620px,94vw);position:relative;padding:0.5rem 0 0.3rem;}
+  .helix-poster{display:block;width:100%;height:100%;object-fit:contain;object-position:center top;}
+  .helix-col.helix-live .helix-poster{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
   #dnaSvg{display:block;width:100%;height:100%;overflow:visible;}
+  .helix-col:not(.helix-live) #dnaSvg{display:none;}
   #dnaSvg a{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;}
   .helix-readout{
     flex:none;width:min(620px,94vw);font-family:var(--mono);font-size:0.66rem;letter-spacing:0.1em;text-transform:uppercase;
@@ -167,12 +174,12 @@
     color:var(--muted);margin-bottom:1.6rem;
   }
   .spec-row .dot{color:var(--acid-deep);}
-  .intro h1{
+  .intro h2{
     font-weight:900;
     font-size:clamp(2.6rem,9vw,6.5rem);
     line-height:0.86;letter-spacing:-0.04em;text-transform:uppercase;
   }
-  .intro h1 .out{color:transparent;-webkit-text-stroke:2px var(--ink);}
+  .intro h2 .out{color:transparent;-webkit-text-stroke:2px var(--ink);}
   .intro-sub{margin-top:1.6rem;max-width:30ch;font-size:clamp(1.05rem,2.3vw,1.45rem);font-weight:500;line-height:1.4;}
   .intro-sub b{background:var(--acid);padding:0 .18em;font-weight:700;}
   .intro-hint{
@@ -204,7 +211,7 @@
   .manifesto-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3rem;}
   .m-card{border:1px solid var(--line-ink);padding:1.5rem;}
   .m-card .n{font-family:var(--mono);color:var(--acid);font-size:0.72rem;letter-spacing:0.14em;margin-bottom:0.7rem;}
-  .m-card h4{font-size:1.05rem;font-weight:700;margin-bottom:0.5rem;}
+  .m-card h3{font-size:1.05rem;font-weight:700;margin-bottom:0.5rem;}
   .m-card p{font-size:0.9rem;color:var(--muted-ink);line-height:1.6;}
 
   /* ── SECTION HEADINGS ── */
@@ -284,7 +291,7 @@
   .lin-card{border:1px solid var(--line);padding:1.5rem;transition:transform .12s,box-shadow .18s,background .18s;background:var(--bone-2);}
   .lin-card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink);background:#fff;}
   .lin-card .yr{font-family:var(--mono);font-size:0.68rem;letter-spacing:0.12em;color:var(--acid-deep);text-transform:uppercase;}
-  .lin-card h4{font-size:1.15rem;font-weight:800;margin:0.4rem 0 0.2rem;letter-spacing:-0.01em;}
+  .lin-card h3{font-size:1.15rem;font-weight:800;margin:0.4rem 0 0.2rem;letter-spacing:-0.01em;}
   .lin-card .who{font-family:var(--mono);font-size:0.72rem;color:var(--muted);margin-bottom:0.7rem;}
   .lin-card p{font-size:0.9rem;color:var(--muted);line-height:1.6;}
 
@@ -344,6 +351,29 @@
     .form{flex-direction:column;}
     .form button{border-left:0;border-top:1px solid var(--ink);padding:0.9rem;}
   }
+  /* ── ALT MENU + STILLS ── */
+  .alt-menu{position:static;z-index:auto;background:var(--bone);border-bottom:1px solid var(--line);padding:clamp(2rem,5vw,3.4rem) 0;}
+  .alt-menu h2{font-weight:900;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-0.03em;text-transform:uppercase;margin-bottom:0.6rem;}
+  .alt-menu .lede{font-family:var(--mono);font-size:0.78rem;letter-spacing:0.04em;color:var(--muted);max-width:52ch;margin-bottom:1.4rem;}
+  .alt-still{margin:0 0 1.6rem;border:1px solid var(--line);background:#09090a;}
+  .alt-still img{width:100%;height:auto;max-height:280px;object-fit:cover;object-position:center 18%;}
+  .alt-still figcaption{font-family:var(--mono);font-size:0.66rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);padding:0.7rem 0.9rem;background:var(--bone-2);}
+  .alt-grid{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0.7rem;}
+  .alt-grid a{display:flex;align-items:center;min-height:48px;padding:0.75rem 0.9rem;border:1px solid var(--line);background:var(--bone-2);font-weight:700;letter-spacing:-0.01em;}
+  .alt-grid a:hover,.alt-grid a:focus-visible{background:#fff;outline:2px solid var(--ink);outline-offset:2px;}
+  .alt-grid .n{font-family:var(--mono);font-size:0.68rem;color:var(--muted);margin-right:0.7rem;flex:none;}
+  .feat-still,.prop-still{margin:0 0 1.4rem;}
+  .feat-still img,.prop-still img{width:100%;height:auto;border:1px solid var(--line-ink);}
+  .prop-still img{border-color:var(--line);}
+  .feat-still figcaption,.prop-still figcaption{font-family:var(--mono);font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;margin-top:0.5rem;color:var(--muted-ink);}
+  .prop-still figcaption{color:var(--muted);}
+  @media (max-width:900px){
+    .alt-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:520px){
+    .alt-grid{grid-template-columns:1fr;}
+  }
+
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
     *{animation-duration:0.001ms!important;animation-iteration-count:1!important;}
@@ -354,11 +384,20 @@
 <link rel="canonical" href="https://polygenik.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/view-transitions.css">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="POLYGENIK — A Biotech Art Collective">
 <meta name="twitter:description" content="We stage the experiments culture is too polite to run. Peptide raves. Celebrity meat. For research use only.">
+<meta name="twitter:image" content="https://polygenik.com/assets/og-polygenik.jpg">
 </head>
 <body>
+<noscript>
+  <style>
+    .stage{display:block!important;}
+    .pane{display:block!important;}
+    .helix-col .helix-poster{position:static;width:100%;height:auto;clip:auto;margin:0;overflow:visible;}
+    #dnaSvg{display:none!important;}
+  </style>
+</noscript>
 
 <!-- ── TICKER ── -->
 <div class="ticker vt-ticker" aria-hidden="true">
@@ -372,7 +411,7 @@
 <nav class="vt-header">
   <div class="wrap nav-inner">
     <a href="#" class="brand vt-brand" id="brandHome"><span class="mark"></span>POLYGENIK</a>
-    <div class="nav-hint" aria-hidden="true"><span class="hx">&#x2B21;</span> <span class="hx2">hover &middot; click to express</span></div>
+    <div class="nav-hint"><span class="hx">&#x2B21;</span> <a class="hx2" href="#alt-menu">or use the list below</a></div>
   </div>
 </nav>
 
@@ -381,7 +420,7 @@
   <aside class="helix-col vt-helix" aria-label="Genome navigation">
     <div class="helix-head">
       <p class="helix-kicker">&#x25C9; The Genome</p>
-      <h2 class="helix-title vt-title">Making society <span>mutate</span></h2>
+      <h1 class="helix-title vt-title">Making society <span>mutate</span></h1>
       <p class="helix-sub">Every rung is a different activation. The strand mutates on its own — hover or tap a base pair to express it.</p>
       <div class="helix-legend">
         <span><b class="a">A</b> sections</span>
@@ -391,15 +430,52 @@
       </div>
     </div>
     <div class="helix-stage vt-menu" id="helixStage">
+      <img class="helix-poster" src="/assets/genome-helix.webp" width="900" height="1400" alt="Still of the POLYGENIK Genome double helix, with numbered base pairs naming each activation.">
       <svg id="dnaSvg" role="list" aria-label="Base pairs"></svg>
     </div>
     <div class="helix-readout"><span class="rv" id="dnaReadout">— choose a base pair</span><span class="rb">A&middot;T&nbsp; G&middot;C</span></div>
   </aside>
 
+  <nav class="alt-menu" id="alt-menu" aria-label="Activations and pages">
+    <div class="wrap">
+      <h2>All activations</h2>
+      <p class="lede">Choose a name to open it. The helix lists the same items. This list works with touch, keyboard, and no script.</p>
+      <ul class="alt-grid">
+        <li><a href="#manifesto"><span class="n">01</span>Manifesto</a></li>
+        <li><a href="#pharma"><span class="n">02</span>The People's Pharma</a></li>
+        <li><a href="#peptide"><span class="n">03</span>Chinese Peptide Rave</a></li>
+        <li><a href="#meat"><span class="n">04</span>Celebrity Meat Tasting</a></li>
+        <li><a href="the-freezer.html"><span class="n">05</span>The Freezer</a></li>
+        <li><a href="honest-placebo.html"><span class="n">06</span>Honest Placebo</a></li>
+        <li><a href="extinction-credits.html"><span class="n">07</span>Extinction Credits</a></li>
+        <li><a href="#classified"><span class="n">08</span>Classified</a></li>
+        <li><a href="research-use-only.html"><span class="n">09</span>For Research Use Only</a></li>
+        <li><a href="bsl-8.html"><span class="n">10</span>BSL-8</a></li>
+        <li><a href="insulin-two-prices.html"><span class="n">11</span>Insulin, Two Prices</a></li>
+        <li><a href="reviewer-2.html"><span class="n">12</span>Reviewer 2</a></li>
+        <li><a href="this-enzyme.html"><span class="n">13</span>This Enzyme</a></li>
+        <li><a href="accurate-astrology.html"><span class="n">14</span>Accurate Astrology</a></li>
+        <li><a href="fda-forever.html"><span class="n">15</span>FDA: The Game</a></li>
+        <li><a href="legendairy.html"><span class="n">16</span>Legendairy</a></li>
+        <li><a href="communion.html"><span class="n">17</span>Communion</a></li>
+        <li><a href="polygenik-irb.html"><span class="n">18</span>The Polygenik IRB</a></li>
+        <li><a href="methods-madness.html"><span class="n">19</span>Methods + Madness</a></li>
+        <li><a href="#lineage"><span class="n">20</span>The Lineage</a></li>
+        <li><a href="#about"><span class="n">21</span>The Lab</a></li>
+        <li><a href="studio.html"><span class="n">22</span>The Collection</a></li>
+        <li><a href="#join"><span class="n">23</span>Join the Colony</a></li>
+      </ul>
+      <figure class="alt-still">
+        <img src="/assets/genome-helix.webp" width="900" height="1400" alt="Poster of the Genome double helix used as the POLYGENIK menu." loading="lazy">
+        <figcaption>Genome double helix, still frame</figcaption>
+      </figure>
+    </div>
+  </nav>
+
   <section class="stage" id="stage">
 
     <!-- INTRO (brand-home target; stage starts hidden) -->
-    <article class="pane" data-pane="intro">
+    <article class="pane" id="intro" data-pane="intro">
       <div class="intro">
         <div class="spec-row">
           <span><span class="dot">◖</span> SPECIMEN NO. PGK-0000</span>
@@ -407,7 +483,7 @@
           <span>LOT: MARKET ST / FLR 08</span>
           <span>STATUS: CONTAGIOUS</span>
         </div>
-        <h1>POLY<span class="out">GENIK</span></h1>
+        <h2>POLY<span class="out">GENIK</span></h2>
         <p class="intro-sub">A biotech art collective. We stage the <b>experiments</b> culture is too polite to run — then invite you to the after-party.</p>
         <p class="intro-hint"><span class="k">&#x2B21;</span> Hover or tap a base pair to express it here</p>
         <div class="intro-legend">
@@ -420,26 +496,26 @@
     </article>
 
     <!-- MANIFESTO -->
-    <article class="pane" data-pane="manifesto">
+    <article class="pane" id="manifesto" data-pane="manifesto">
       <section class="manifesto">
         <div class="wrap">
-          <p class="kicker">The Thesis</p>
+          <h2 class="kicker">The Thesis</h2>
           <blockquote>We don't ship <em>products.</em><br>We ship <span class="pink">discourse</span> —<br>and occasionally, dinner.</blockquote>
           <p class="mono" style="margin-top:1.6rem;font-size:0.74rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted-ink);">House rules: We always punch up. Nothing is sacred. The joke is never explained.</p>
           <div class="manifesto-grid">
             <div class="m-card">
               <div class="n">01 / PROVOCATION AS MEDIUM</div>
-              <h4>The stunt is the sculpture.</h4>
+              <h3>The stunt is the sculpture.</h3>
               <p>Biotechnology arrives faster than the conversation about it. We build the conversation — as a party, a tasting, a rave — so the ethics get argued in public before the regulators wake up.</p>
             </div>
             <div class="m-card">
               <div class="n">02 / THE LAB IS A KITCHEN</div>
-              <h4>Tasteful experimentation.</h4>
+              <h3>Tasteful experimentation.</h3>
               <p>Every drop is a real experiment dressed as an event. Mix-your-own peptides. Meat cultured from famous cells. We run it, we plate it, and we let you decide whether to take a bite.</p>
             </div>
             <div class="m-card">
               <div class="n">03 / CONSENT &amp; CONSEQUENCE</div>
-              <h4>You can eat yourself. The cow can't opt in.</h4>
+              <h3>You can eat yourself. The cow can't opt in.</h3>
               <p>Our favorite questions are the uncomfortable ones. Who gets to consent? Who gets cultured? What are we willing to swallow in the name of progress? Bring your appetite and your objections.</p>
             </div>
           </div>
@@ -448,13 +524,17 @@
     </article>
 
     <!-- FEATURE: THE PEOPLE'S PHARMA -->
-    <article class="pane" data-pane="pharma">
+    <article class="pane" id="pharma" data-pane="pharma">
       <section class="feature pharma">
         <div class="wrap">
           <p class="feat-tag">◈ DROP 001 — CASE FILE — SOLD OUT</p>
           <div class="feat-grid">
             <div>
               <h2>The People's<br><em>Pharma</em></h2>
+              <figure class="feat-still">
+                <img src="/assets/activations/peoples-pharma.webp" width="1200" height="675" alt="Guests in lab coats hold a capsule under violet light at The People's Pharma night." loading="lazy">
+                <figcaption>Drop 001 · The People's Pharma</figcaption>
+              </figure>
               <p class="feat-lede">We counter&#8209;programmed the largest pharmaceutical conference on earth. The invitations were <b>pills</b> — real capsules, each sealed with a secret passcode, handed out by lil' pharma on the floor of <b>JPM</b>. Crack the code, find the door.</p>
               <div class="feat-body">
                 <p>The address was a rented kink club — <b>The Kink Store</b> — walls hung with graphic oil paintings. Doors at 9, IDs at the door, consent in everything. Attendees tagged lab coats while drum &amp; bass ran till sunrise. (No, it wasn't a play party. Funny you asked.)</p>
@@ -487,13 +567,17 @@
     </article>
 
     <!-- FEATURE: PEPTIDE RAVE -->
-    <article class="pane" data-pane="peptide">
+    <article class="pane" id="peptide" data-pane="peptide">
       <section class="feature peptide">
         <div class="wrap">
           <p class="feat-tag">◉ DROP 002 — CASE FILE — SOLD OUT</p>
           <div class="feat-grid">
             <div>
               <h2>The Chinese<br><em>Peptide Rave</em></h2>
+              <figure class="feat-still">
+                <img src="/assets/activations/peptide-rave.webp" width="1200" height="675" alt="A dark laboratory nightclub with incubators, glassware, and molecular diagrams during the Chinese Peptide Rave." loading="lazy">
+                <figcaption>Drop 002 · Chinese Peptide Rave</figcaption>
+              </figure>
               <p class="feat-lede">On <b>December 13, 2025</b>, we turned the 8th&#8209;floor lab at Frontier Tower into a nightclub for gray&#8209;market biology. A field trip through live experiments, then a DJ spinning techno while molecular structures strobed across the wall.</p>
               <div class="feat-body">
                 <p>A <b>mix&#8209;your&#8209;own peptides</b> workshop. BPC&#8209;157, TB&#8209;500, epitalon, retatrutide — the alphabet soup Silicon Valley is injecting faster than the FDA can spell it. Dress code: <em>crazy futuristic cyberpunk.</em> Tall shiny boots and light&#8209;up headwear encouraged. Trash fits turned away at the door.</p>
@@ -525,13 +609,17 @@
     </article>
 
     <!-- FEATURE: CELEBRITY MEAT -->
-    <article class="pane" data-pane="meat">
+    <article class="pane" id="meat" data-pane="meat">
       <section class="feature meat">
         <div class="wrap">
           <p class="feat-tag">◆ DROP 003 — NOW LOADING</p>
           <div class="feat-grid">
             <div>
               <h2>The Celebrity<br><em>Meat Tasting</em></h2>
+              <figure class="feat-still">
+                <img src="/assets/activations/celebrity-meat.webp" width="1200" height="675" alt="A dinner table set for the Celebrity Meat Tasting, with a plated portion under a glass cloche." loading="lazy">
+                <figcaption>Drop 003 · Celebrity Meat Tasting</figcaption>
+              </figure>
               <p class="feat-lede">A dinner party where the menu is people — <b>consensually.</b> Cultivated meat grown from celebrity cells, plated, seasoned, and served to a room willing to ask the question out loud: <b>would you take a bite?</b></p>
               <div class="feat-body">
                 <p>Cell&#8209;cultured meat means we no longer need to kill an animal to eat one. It also means we could, in theory, culture <em>anyone</em>. The technology is real. The consent is the art. The tasting is where the debate gets a fork.</p>
@@ -569,25 +657,33 @@
     </article>
 
     <!-- PROPERTIES -->
-    <article class="pane" data-pane="freezer">
+    <article class="pane" id="freezer" data-pane="freezer">
       <div class="prop"><div class="prop-card">
         <p class="prop-cat">Drop 004 · In Development</p>
         <h2>The Freezer</h2>
+        <figure class="prop-still">
+          <img src="/assets/activations/freezer.webp" width="1200" height="675" alt="A frost-covered freezer with numbered slots and a gloved hand holding a labeled vial." loading="lazy">
+          <figcaption>The Freezer · numbered slots at −80 °C</figcaption>
+        </figure>
         <p class="lede">A public −80&#8202;°C at 995 Market St. Buy a numbered slot for ten years and store anything biological — a sample, a secret, a bet on the future.</p>
         <span class="status">In development</span>
         <div class="prop-actions"><a href="the-freezer.html" class="btn btn-fill">Open the case file →</a></div>
       </div></div>
     </article>
-    <article class="pane" data-pane="placebo">
+    <article class="pane" id="placebo" data-pane="placebo">
       <div class="prop"><div class="prop-card">
         <p class="prop-cat">Drop 005 · In Development</p>
         <h2>Honest Placebo</h2>
+        <figure class="prop-still">
+          <img src="/assets/activations/placebo.webp" width="1200" height="675" alt="A blister pack of plain white tablets beside one loose tablet on a pale surface." loading="lazy">
+          <figcaption>Honest Placebo · no active ingredient</figcaption>
+        </figure>
         <p class="lede">A pill that contains nothing, says so on the label, and works about a third of the time anyway. The most honest drug on the market.</p>
         <span class="status">In development</span>
         <div class="prop-actions"><a href="honest-placebo.html" class="btn btn-fill">Open the case file →</a></div>
       </div></div>
     </article>
-    <article class="pane" data-pane="extinction">
+    <article class="pane" id="extinction" data-pane="extinction">
       <div class="prop"><div class="prop-card">
         <p class="prop-cat">Drop 006 · Concept</p>
         <h2>Extinction Credits</h2>
@@ -596,7 +692,7 @@
         <div class="prop-actions"><a href="extinction-credits.html" class="btn btn-fill">Open the case file →</a></div>
       </div></div>
     </article>
-    <article class="pane" data-pane="classified">
+    <article class="pane" id="classified" data-pane="classified">
       <div class="prop"><div class="prop-card">
         <p class="prop-cat">Drop 007 · Incubating</p>
         <h2>Classified</h2>
@@ -604,7 +700,7 @@
         <span class="status">Incubating — details sealed</span>
       </div></div>
     </article>
-    <article class="pane" data-pane="ruo">
+    <article class="pane" id="ruo" data-pane="ruo">
       <div class="prop"><div class="prop-card">
         <p class="prop-cat">Shop · Editions</p>
         <h2>For Research Use Only</h2>
@@ -613,7 +709,7 @@
         <div class="prop-actions"><a href="research-use-only.html" class="btn btn-fill">Open the site →</a></div>
       </div></div>
     </article>
-    <article class="pane" data-pane="bsl8">
+    <article class="pane" id="bsl8" data-pane="bsl8">
       <div class="prop"><div class="prop-card">
         <p class="prop-cat">Shop · Merch</p>
         <h2>BSL-8</h2>
@@ -622,16 +718,20 @@
         <div class="prop-actions"><a href="bsl-8.html" class="btn btn-fill">Open the site →</a></div>
       </div></div>
     </article>
-    <article class="pane" data-pane="insulin">
+    <article class="pane" id="insulin" data-pane="insulin">
       <div class="prop"><div class="prop-card">
         <p class="prop-cat">Edition · Sculpture</p>
         <h2>Insulin, Two Prices</h2>
+        <figure class="prop-still">
+          <img src="/assets/activations/insulin.webp" width="1200" height="675" alt="Two matching vials on a metal plinth, each with a blank price tag." loading="lazy">
+          <figcaption>Insulin, Two Prices · edition of 50</figcaption>
+        </figure>
         <p class="lede">Two identical vials on one plinth, priced at what the same molecule costs in two countries. The argument is arithmetic. Edition of 50.</p>
         <span class="status">In fabrication</span>
         <div class="prop-actions"><a href="insulin-two-prices.html" class="btn btn-fill">Open the site →</a></div>
       </div></div>
     </article>
-    <article class="pane" data-pane="reviewer2">
+    <article class="pane" id="reviewer2" data-pane="reviewer2">
       <div class="prop"><div class="prop-card">
         <p class="prop-cat">Free Tool</p>
         <h2>Reviewer 2</h2>
@@ -640,7 +740,7 @@
         <div class="prop-actions"><a href="reviewer-2.html" class="btn btn-fill">Open the site →</a></div>
       </div></div>
     </article>
-    <article class="pane" data-pane="enzyme">
+    <article class="pane" id="enzyme" data-pane="enzyme">
       <div class="prop"><div class="prop-card">
         <p class="prop-cat">Free Tool · with Binomica</p>
         <h2>This Enzyme Does Not Exist</h2>
@@ -649,7 +749,7 @@
         <div class="prop-actions"><a href="this-enzyme.html" class="btn btn-fill">Open the site →</a></div>
       </div></div>
     </article>
-    <article class="pane" data-pane="astrology">
+    <article class="pane" id="astrology" data-pane="astrology">
       <div class="prop"><div class="prop-card">
         <p class="prop-cat">Free Tool</p>
         <h2>Scientifically Accurate Astrology</h2>
@@ -658,7 +758,7 @@
         <div class="prop-actions"><a href="accurate-astrology.html" class="btn btn-fill">Open the site →</a></div>
       </div></div>
     </article>
-    <article class="pane" data-pane="fda">
+    <article class="pane" id="fda" data-pane="fda">
       <div class="prop"><div class="prop-card">
         <p class="prop-cat">Free Game · with Aileron</p>
         <h2>FDA: Forever Doesn't Allow</h2>
@@ -667,7 +767,7 @@
         <div class="prop-actions"><a href="fda-forever.html" class="btn btn-fill">Open the game →</a></div>
       </div></div>
     </article>
-    <article class="pane" data-pane="legendairy">
+    <article class="pane" id="legendairy" data-pane="legendairy">
       <div class="prop"><div class="prop-card">
         <p class="prop-cat">Property</p>
         <h2>Legendairy</h2>
@@ -676,7 +776,7 @@
         <div class="prop-actions"><a href="legendairy.html" class="btn btn-fill">Open the site →</a></div>
       </div></div>
     </article>
-    <article class="pane" data-pane="communion">
+    <article class="pane" id="communion" data-pane="communion">
       <div class="prop"><div class="prop-card">
         <p class="prop-cat">Property</p>
         <h2>Communion</h2>
@@ -687,7 +787,7 @@
     </article>
 
     <!-- INSTITUTIONS -->
-    <article class="pane" data-pane="irb">
+    <article class="pane" id="irb" data-pane="irb">
       <div class="prop"><div class="prop-card">
         <p class="prop-cat">Institution</p>
         <h2>The Polygenik IRB</h2>
@@ -696,7 +796,7 @@
         <div class="prop-actions"><a href="polygenik-irb.html" class="btn btn-fill">Open the register →</a></div>
       </div></div>
     </article>
-    <article class="pane" data-pane="methods">
+    <article class="pane" id="methods" data-pane="methods">
       <div class="prop"><div class="prop-card">
         <p class="prop-cat">Journal · Publishing</p>
         <h2>Methods + Madness</h2>
@@ -707,7 +807,7 @@
     </article>
 
     <!-- LINEAGE -->
-    <article class="pane" data-pane="lineage">
+    <article class="pane" id="lineage" data-pane="lineage">
       <section class="lineage">
         <div class="sec-head">
           <div>
@@ -719,25 +819,25 @@
         <div class="lin-grid">
           <div class="lin-card">
             <div class="yr">2019 — · BROOKLYN</div>
-            <h4>MSCHF</h4>
+            <h3>MSCHF</h3>
             <div class="who">Numbered "drops" · Satan Shoes · Big Red Boots</div>
             <p>The blueprint: release provocations as scarce, numbered products and let the internet do the arguing. Critique capitalism by out&#8209;performing it. We swapped sneakers for cell cultures.</p>
           </div>
           <div class="lin-card">
             <div class="yr">2014 — · CONCEPT</div>
-            <h4>BiteLabs</h4>
+            <h3>BiteLabs</h3>
             <div class="who">Salami from A&#8209;list tissue</div>
             <p>A slick startup pitch to grow celebrity salami — half hoax, half market test. It proved a website and a provocation could force a global conversation about celebrity, consent, and appetite.</p>
           </div>
           <div class="lin-card">
             <div class="yr">2020 — · DESIGN MUSEUM</div>
-            <h4>Ouroboros Steak</h4>
+            <h3>Ouroboros Steak</h3>
             <div class="who">Telhan · Pelling · Knight</div>
             <p>A grow&#8209;your&#8209;own kit for steaks made from your own cells — "technically" not cannibalism. Nominated for Design of the Year. The direct ancestor of our tasting menu.</p>
           </div>
           <div class="lin-card">
             <div class="yr">2003 — · SYMBIOTICA</div>
-            <h4>Disembodied Cuisine</h4>
+            <h3>Disembodied Cuisine</h3>
             <div class="who">Oron Catts &amp; Ionat Zurr</div>
             <p>Frog steaks grown in a gallery bioreactor, then cooked and eaten — the first humans to eat in&#8209;vitro meat, a decade before the lab&#8209;grown burger. They coined the "semi&#8209;living" and put biology on the gallery wall.</p>
           </div>
@@ -746,7 +846,7 @@
     </article>
 
     <!-- THE LAB / ABOUT -->
-    <article class="pane" data-pane="about">
+    <article class="pane" id="about" data-pane="about">
       <section class="about">
         <div class="wrap">
           <div class="about-grid">
@@ -773,7 +873,7 @@
     </article>
 
     <!-- COLLECTION -->
-    <article class="pane" data-pane="collection">
+    <article class="pane" id="collection" data-pane="collection">
       <div class="collection">
         <p class="sec-eyebrow">The Umbrella</p>
         <h2 class="sec-title">The Collection</h2>
@@ -783,7 +883,7 @@
     </article>
 
     <!-- JOIN -->
-    <article class="pane" data-pane="join">
+    <article class="pane" id="join" data-pane="join">
       <section class="signup">
         <h2>Join the<br><em>Colony</em></h2>
         <p>Drops are small, unannounced, and disappear fast. Get the coordinates before the rest of the internet does.</p>
@@ -1003,13 +1103,34 @@ function joinColony(e){
   }
 
   build();layout();setReadout('— choose a base pair');
+  document.querySelector('.helix-col').classList.add('helix-live');
   raf=requestAnimationFrame(frame);
   var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(layout,120);});
+
+  function openHash(){
+    var id=(location.hash||'').replace('#','');
+    if(!id || id==='alt-menu') return;
+    var item=GENOME.filter(function(d){return d.p===id;})[0];
+    if(item){lockedName=item.n;setReadout(item.n);go(item.p,true);}
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
 
   /* intra-pane links (e.g. "Join the revolution") */
   stage.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('.pane-link');
     if(a){e.preventDefault();go(a.getAttribute('data-go'),true);}
+  });
+  var alt=document.getElementById('alt-menu');
+  if(alt)alt.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a');
+    if(!a)return;
+    var href=a.getAttribute('href')||'';
+    if(href.charAt(0)==='#'){
+      var id=href.slice(1);
+      var item=GENOME.filter(function(d){return d.p===id;})[0];
+      if(item){e.preventDefault();lockedName=item.n;setReadout(item.n);go(item.p,true);history.replaceState(null,'','#'+id);}
+    }
   });
   var bh=document.getElementById('brandHome');
   if(bh)bh.addEventListener('click',function(e){

@@ -9,10 +9,15 @@
 <meta property="og:title" content="BSL-8 Containment Supply Catalogue">
 <meta property="og:description" content="Containment, signage, and personal protective equipment for organisms that have not yet been described. Compliant with no standard currently in force. PO accepted. Ships in five business days.">
 <meta property="og:site_name" content="BSL-8 Supply">
+<meta property="og:image" content="https://polygenik.com/assets/og-polygenik.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="POLYGENIK Genome double-helix menu, title, and polygenik.com">
 <meta property="og:url" content="https://bsl8.org/">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="BSL-8 Containment Supply Catalogue">
 <meta name="twitter:description" content="Containment, signage, and PPE for Biosafety Level 8. PO accepted. Ships in five business days.">
+<meta name="twitter:image" content="https://polygenik.com/assets/og-polygenik.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -222,7 +227,7 @@
   .ci{display:flex;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line-soft)}
   .ci .ci-main{flex:1;min-width:0}
   .ci .pn{margin-bottom:2px}
-  .ci h4{font-size:13.5px;font-weight:600;margin:0 0 4px}
+  .ci h3{font-size:13.5px;font-weight:600;margin:0 0 4px}
   .ci .ci-meta{display:flex;align-items:center;gap:10px}
   .qty{display:inline-flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
   .qty button{border:0;background:var(--panel-2);width:26px;height:26px;font-size:15px;cursor:pointer;color:var(--ink)}
@@ -241,7 +246,7 @@
   /* ---- footer ---- */
   footer.site{background:var(--blue-darker);color:#c7d8ee;padding:34px 0 26px;border-bottom:0}
   footer.site .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;margin-bottom:24px}
-  footer.site h4{color:#fff;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+  footer.site h3{color:#fff;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
   footer.site ul{list-style:none;margin:0;padding:0}
   footer.site li{margin-bottom:7px;font-size:13px}
   footer.site a{color:#c7d8ee}
@@ -764,11 +769,11 @@
   <div class="wrap">
     <div class="cols">
       <div>
-        <h4>BSL-8 Supply</h4>
+        <h3>BSL-8 Supply</h3>
         <p class="fnote">Containment, signage, and personal protective equipment for Biosafety Level 8. Compliant with no standard currently in force. Purchase orders accepted. Ships in five business days.</p>
       </div>
       <div>
-        <h4>Catalogue</h4>
+        <h3>Catalogue</h3>
         <ul>
           <li><a href="#catalogue">Products</a></li>
           <li><a href="#specifications">Specifications</a></li>
@@ -777,7 +782,7 @@
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h3>Contact</h3>
         <ul>
           <li><a href="tel:+18005827280">1-800-582-7280</a></li>
           <li><a href="#ordering">Request a quote</a></li>
@@ -832,7 +837,7 @@
     keys.forEach(function(k){
       var it = cart[k];
       html += '<div class="ci">'
-        + '<div class="ci-main"><p class="pn">'+k+'</p><h4>'+it.name+'</h4>'
+        + '<div class="ci-main"><p class="pn">'+k+'</p><h3>'+it.name+'</h3>'
         + '<div class="ci-meta"><span class="qty">'
         + '<button aria-label="Decrease" onclick="changeQty(\''+k+'\',-1)">&minus;</button>'
         + '<span>'+it.qty+'</span>'
